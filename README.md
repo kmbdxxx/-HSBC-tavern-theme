@@ -46,6 +46,7 @@ It wraps SillyTavern in a banking-app style shell while keeping every native Sil
 - Send arrow no longer turns into STOP while idle (e.g. before the API is connected); the skin palette replaces the user UI theme at the root (browser bar white); phone Extensions list: names readable, amber name + "Update available" line for pending updates.
 - API page: the custom-model pencil of other extensions (e.g. Vertex-Custom-Models) stays visible and is styled as a skin icon button; disabling or deleting the theme in the Extensions manager also removes its loading-screen block from Custom CSS.
 - Follows your own font: fonts from font add-ons or ST Custom CSS now apply to the whole skin (icons untouched); theme setting "Use my own font (follow ST / add-ons)", on by default, off = fixed HSBC font. Chat tools sheet lists every Magic Wand / Options entry of every extension (also ones added later), with their own icons; long lists scroll.
+- Theme settings: all switches aligned (box left of the label, helper text below); "Use custom font" opens a font picker (Auto, fonts from add-ons/themes, Custom CSS, SillyTavern, theme default Arial, or type a font name) with a live, wrapping preview; settings panel fully translated in all 4 languages (the language option covers only this theme's own text).
 - Welcome card image: choose your own picture for the welcome screen (stored in the extension settings), reset to default any time.
 
 All options live in **Extensions → HSBC UK Theme Settings**.
