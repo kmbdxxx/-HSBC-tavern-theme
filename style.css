@@ -1,3 +1,4 @@
+/* hsbc-version: 1.1.42 */
 :root{--hsbc-red:#DB0011;--hsbc-ink:#222;--hsbc-slate:#333E48;--hsbc-bg:#F3F4F6;--hsbc-light:#EAECEF;--hsbc-line:#E2E5E8;--hsbc-white:#fff}
 #hsbc-uk-app,#hsbc-uk-app *{box-sizing:border-box!important;text-shadow:none!important}
 #hsbc-uk-app,#hsbc-uk-app *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not([class*="fa-"]):not(i):not(:where(html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe),html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe) *)){font-family:Arial,"Noto Sans",sans-serif!important}
@@ -19,7 +20,7 @@
 #hsbc-chat-viewport #chat .mes{position:relative!important;display:flex!important;flex-direction:column!important;width:min(84%,760px)!important;min-width:0!important;max-width:760px!important;float:none!important;clear:both!important;margin:15px auto 22px 22px!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;color:#222!important}
 #hsbc-chat-viewport #chat .mes.user,#hsbc-chat-viewport #chat .mes[is_user="true"]{align-items:flex-end!important;margin:15px 0 22px auto!important}
 #hsbc-chat-viewport #chat .mes.system,#hsbc-chat-viewport #chat .mes[is_system="true"]{display:none!important}
-#hsbc-chat-viewport #chat .mes .mes_header,#hsbc-chat-viewport #chat .mes .mesID,#hsbc-chat-viewport #chat .mes .mesid,#hsbc-chat-viewport #chat .mes .mes_timer,#hsbc-chat-viewport #chat .mes .ch_name,#hsbc-chat-viewport #chat .mes [class*="mesID"],#hsbc-chat-viewport #chat .mes [class*="mesid"],#hsbc-chat-viewport #chat .mes [class*="mes_number"],#hsbc-chat-viewport #chat .mes [class*="mesNumber"]{display:none!important}
+#hsbc-chat-viewport #chat .mes .mes_header,#hsbc-chat-viewport #chat .mes .mesID,#hsbc-chat-viewport #chat .mes .mesid,#hsbc-chat-viewport #chat .mes .mesAvatarWrapper>.mes_timer,#hsbc-chat-viewport #chat .mes .ch_name,#hsbc-chat-viewport #chat .mes .mesAvatarWrapper>.mesIDDisplay{display:none!important}/* 1.0.80: exact native places (was [class*=mesID] etc., which also hid add-on elements) */
 #hsbc-chat-viewport #chat .mes .mesAvatarWrapper,#hsbc-chat-viewport #chat .mes .mesAvatar{position:absolute!important;left:-25px!important;top:3px!important;width:18px!important;height:18px!important;min-width:18px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
 #hsbc-chat-viewport #chat .mes.user .mesAvatarWrapper,#hsbc-chat-viewport #chat .mes[is_user="true"] .mesAvatarWrapper{display:none!important}
 #hsbc-chat-viewport #chat .mes .mesAvatarWrapper img,#hsbc-chat-viewport #chat .mes .mesAvatar img{display:none!important}
@@ -431,8 +432,8 @@ body.hsbc-ui-mounted #shadow_popup{position:fixed!important;z-index:100100!impor
 #hsbc-native-host>.hsbc-native-panel input[type="radio"]{border-radius:50%!important}
 #hsbc-native-host>.hsbc-native-panel input[type="radio"]:checked{border:5px solid #DB0011!important}
 #hsbc-native-host>.hsbc-native-panel :is(.inline-drawer-content,.settings-panel) hr,#hsbc-native-host>.hsbc-native-panel hr{width:calc(100% - 32px)!important;margin:0 auto!important;border:0!important;border-top:1px solid #E5E7EB!important;opacity:1!important}
-#hsbc-chat-viewport #chat .welcomePanel,#hsbc-chat-viewport #chat [id*="welcome" i],#hsbc-chat-viewport #chat [class*="welcome" i],#hsbc-chat-viewport #chat .recentChatsTitle,#hsbc-chat-viewport #chat .welcomeRecent,#hsbc-chat-viewport #chat .welcomeShortcuts,#hsbc-chat-viewport #chat .temporary_chat_pill,#hsbc-chat-viewport #chat .temp_chat_pill{display:none!important;visibility:hidden!important;max-height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important}
-#hsbc-chat-viewport #chat> :not(.mes){display:none!important;visibility:hidden!important}
+#hsbc-chat-viewport #chat .welcomePanel,#hsbc-chat-viewport #chat .recentChatsTitle,#hsbc-chat-viewport #chat .welcomeRecent,#hsbc-chat-viewport #chat .welcomeShortcuts,#hsbc-chat-viewport #chat .temporary_chat_pill,#hsbc-chat-viewport #chat .temp_chat_pill{display:none!important;visibility:hidden!important;max-height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important}
+#hsbc-chat-viewport #chat>:is(.welcomePanel,#show_more_messages,.hsbc-today){display:none!important;visibility:hidden!important}/* 1.0.80: native non-message children only (was :not(.mes)) */
 .hsbc-brand-mark{display:block!important;width:32px!important;height:16px!important;flex:0 0 auto!important;overflow:visible!important}
 .hsbc-account-card>.hsbc-brand-mark{width:35px!important;height:19px!important}
 .hsbc-ai-hex{position:absolute!important;left:-23px!important;top:5px!important;width:16px!important;height:8px!important;overflow:visible!important}
@@ -503,7 +504,7 @@ body.hsbc-ui-mounted #shadow_popup{position:fixed!important;z-index:100100!impor
 #hsbc-loading-screen,#hsbc-splash-screen{filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 body.hsbc-ui-mounted #preloader,body.hsbc-ui-mounted #preloader *{display:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 body.hsbc-ui-mounted #shadow_popup{filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-body.hsbc-ui-mounted #chat>:not(.mes),body.hsbc-ui-mounted #chat .welcomePanel,body.hsbc-ui-mounted #chat [id*="welcome" i],body.hsbc-ui-mounted #chat .mes[is_system="true"]{display:none!important}
+body.hsbc-ui-mounted #chat>:is(.welcomePanel,#show_more_messages,.hsbc-today),body.hsbc-ui-mounted #chat .welcomePanel,body.hsbc-ui-mounted #chat .mes[is_system="true"]{display:none!important}/* 1.0.80: exact native selectors */
 .hsbc-account-wrap{width:calc(100% - 24px)!important;max-width:720px!important;margin:12px auto!important;box-sizing:border-box!important}
 .hsbc-account-card{position:relative!important;box-sizing:border-box!important;min-height:78px!important;width:100%!important;padding:12px 96px 30px 14px!important;border-radius:4px!important;border:1px solid #E5E7EB!important;box-shadow:none!important}
 .hsbc-account-identity{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
@@ -784,12 +785,14 @@ body.hsbc-ui-mounted #dialogue_popup_ok,body.hsbc-ui-mounted #completion_prompt_
 #hsbc-uk-app #hsbc-native-host>#left-nav-panel #openai_api-presets>div>.flex-container.flexNoGap{box-sizing:border-box!important;width:100%!important;margin:0 0 12px!important;padding:0 16px!important;align-items:center!important;background:transparent!important}
 #hsbc-uk-app #hsbc-native-host>#left-nav-panel #openai_api-presets #settings_preset_openai{height:32px!important;min-height:32px!important;margin:0!important}
 #hsbc-uk-app #hsbc-native-host>#left-nav-panel #openai_api-presets .flex-container.marginLeft5{margin:0 0 0 6px!important;gap:6px!important;align-items:center!important;background:transparent!important}
-/* icon buttons: identical 32px squares, white, 1px divider border, red icon (colour only) */
+/* icon buttons: identical 32px squares, white, 1px divider border, red icon (colour only). 1.0.77: width auto + min 32px (was a fixed
+   32px with max-width 32px): icon-only buttons stay 32x32, but a TEXT button that a preset script or add-on puts here grows with its label
+   instead of being squeezed into a 32px square with the text spilling over its neighbours (tester screenshot, reproduced in #openai_api-presets) */
 #hsbc-uk-app #hsbc-native-host>#left-nav-panel #openai_api-presets .menu_button,
 #hsbc-uk-app #hsbc-native-host>#left-nav-panel .bai-bai-preset-backup-details .menu_button,
 #hsbc-uk-app #hsbc-native-host>#left-nav-panel #completion_prompt_manager .completion_prompt_manager_footer>.menu_button,
 #hsbc-uk-app #hsbc-native-host>#left-nav-panel #completion_prompt_manager .bai-bai-preset-list-head-actions>.menu_button,
-#hsbc-uk-app #hsbc-native-host>#left-nav-panel #completion_prompt_manager .bai-bai-preset-global-library-header .bai-bai-preset-group-actions>.menu_button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 32px!important;width:32px!important;min-width:32px!important;max-width:32px!important;height:32px!important;min-height:32px!important;margin:0!important;padding:0!important;border:1px solid #D7D8D6!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;color:#DB0011!important}
+#hsbc-uk-app #hsbc-native-host>#left-nav-panel #completion_prompt_manager .bai-bai-preset-global-library-header .bai-bai-preset-group-actions>.menu_button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:auto!important;min-width:32px!important;max-width:none!important;white-space:nowrap!important;height:32px!important;min-height:32px!important;margin:0!important;padding:0!important;border:1px solid #D7D8D6!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;color:#DB0011!important}
 #hsbc-uk-app #hsbc-native-host>#left-nav-panel #openai_api-presets .menu_button>i,
 #hsbc-uk-app #hsbc-native-host>#left-nav-panel .bai-bai-preset-backup-details .menu_button>i{color:#DB0011!important}
 /* "预设设置": flat white row, title flush-left, thin 14px chevron flush-right */
@@ -3608,3 +3611,111 @@ html.hsbc-skin-on body.hsbc-ui-mounted dialog.popup.hsbc-splash-host[open]:has(#
 html.hsbc-skin-on body.hsbc-ui-mounted dialog.popup.hsbc-splash-host[open]:has(#loader)>#hsbc-new-splash .hsbc-new-enter{font:inherit!important}
 html.hsbc-skin-on body.hsbc-ui-mounted dialog.popup.hsbc-splash-host[open]:has(#loader)>#hsbc-new-splash .hsbc-new-primary{color:#fff!important}
 html.hsbc-skin-on body.hsbc-ui-mounted dialog.popup.hsbc-splash-host[open]:has(#loader)>#hsbc-new-splash .hsbc-new-secondary{color:#25313b!important}
+
+/* 2026-12-02 1.0.68 Chat appearance (line spacing, quoted text, hide avatars) + Custom CSS (HSBC) window */
+/* line spacing: the message text container only; children inherit, elements with their own line-height keep it */
+html.hsbc-skin-on.hsbc-chat-lh #hsbc-uk-app #hsbc-chat-viewport>#chat>.mes>.mes_block>.mes_text{line-height:var(--hsbc-chat-lh,1.6)!important}
+/* quoted text: only the plain <q> SillyTavern generates (no class/style of a message HTML block) */
+html.hsbc-skin-on.hsbc-chat-q #hsbc-uk-app #hsbc-chat-viewport>#chat>.mes>.mes_block>.mes_text q:not([style]):not([class]){color:var(--hsbc-chat-q,var(--hsbc-st-quote,#DB0011))}
+html.hsbc-skin-on.hsbc-chat-q.hsbc-chat-q-i #hsbc-uk-app #hsbc-chat-viewport>#chat>.mes>.mes_block>.mes_text q:not([style]):not([class]){font-style:italic}
+/* hide avatars: the skin's own head avatar (ST's .mesAvatarWrapper is already hidden by the skin); DOM stays, name line stays */
+html.hsbc-skin-on.hsbc-chat-noav #hsbc-uk-app #hsbc-chat-viewport>#chat>.mes>.mes_block>.hsbc-mes-head>.hsbc-mes-avatar{display:none!important}
+html.hsbc-skin-on.hsbc-chat-noav #hsbc-uk-app #hsbc-chat-viewport>#chat>.mes>.mesAvatarWrapper{display:none!important}
+/* settings: Chat appearance */
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs{display:block!important;margin:0 0 16px!important;padding:16px 0 0!important;border-top:1px solid #D7D8D6!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs>.hsbc-cs-title{margin:0 0 12px!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs-field{display:grid!important;gap:8px!important;margin:0 0 16px!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs-lh-seg{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;margin:0!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs-lh-seg>button{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0 4px!important;border:1px solid #D7D8D6!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;color:#1a1a1a!important;font-size:14px!important;font-weight:400!important;line-height:1.2!important;text-align:center!important;white-space:normal!important;cursor:pointer!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs-lh-seg>button+button{border-left:0!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs-lh-seg>button[aria-checked="true"]{border-color:#DB0011!important;background:#DB0011!important;color:#fff!important;font-weight:600!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs-lh-seg>button:focus-visible{outline:2px solid #DB0011!important;outline-offset:1px!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings :is(.hsbc-cs-lh-custom,.hsbc-cs-q-color){display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;padding:0!important;font-size:14px!important;color:#1a1a1a!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs-lh-custom>input{box-sizing:border-box!important;flex:none!important;width:88px!important;height:36px!important;margin:0!important;padding:0 10px!important;border:1px solid #D7D8D6!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;color:#1a1a1a!important;font-size:14px!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs-q-color{margin:0 0 12px 26px!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs-q-color>input{box-sizing:border-box!important;flex:none!important;width:48px!important;height:32px!important;margin:0!important;padding:2px!important;border:1px solid #D7D8D6!important;border-radius:0!important;background:#fff!important;cursor:pointer!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs-q-opts{margin:0 0 4px 26px!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs-q-opts>.hsbc-cs-q-color{margin:0 0 12px!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs-q-opts.is-disabled,#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs-q-color>input:disabled{opacity:.45!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs-help{display:block!important;margin:0!important;color:#767676!important;font-size:13px!important;line-height:18px!important;font-weight:400!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings :is(.hsbc-cs-reset,.hsbc-ucss-open){box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0 16px!important;border:1px solid #DB0011!important;border-radius:0!important;background:#fff!important;color:#DB0011!important;font-size:14px!important;box-shadow:none!important;cursor:pointer!important;max-width:100%!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-ucss-row{display:grid!important;justify-items:start!important;gap:8px!important;margin:0 0 16px!important;padding:16px 0 0!important;border-top:1px solid #D7D8D6!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-ucss-row>.hsbc-theme-label{margin:0!important}
+/* Custom CSS (HSBC) window: our own <dialog>, outside the skin shell and outside the user CSS scope */
+dialog#hsbc-css-window.hsbc-css-window[open]{box-sizing:border-box;display:flex;flex-direction:column;gap:10px;width:min(720px,calc(100vw - 24px));max-width:none;height:min(640px,calc(100dvh - 24px));max-height:none;margin:auto;padding:16px;border:0;border-radius:3px;background:#fff;color:#1a1a1a;box-shadow:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.4;text-align:start;overflow:hidden}
+dialog#hsbc-css-window.hsbc-css-window::backdrop{background:rgba(0,0,0,.45)}
+dialog#hsbc-css-window .hsbc-css-head{margin:0;padding:0 0 10px;border-bottom:1px solid #D7D8D6;font-size:16px;font-weight:700}
+dialog#hsbc-css-window .hsbc-css-enable{display:flex;align-items:center;gap:8px;margin:0;cursor:pointer}
+dialog#hsbc-css-window .hsbc-css-enable>input{width:18px;height:18px;margin:0;accent-color:#DB0011}
+dialog#hsbc-css-window .hsbc-css-text{box-sizing:border-box;flex:1 1 auto;width:100%;min-height:120px;margin:0;padding:8px;border:1px solid #D7D8D6;border-radius:0;background:#fff;color:#1a1a1a;font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:13px;line-height:1.45;resize:none;white-space:pre;overflow:auto;tab-size:2}
+dialog#hsbc-css-window .hsbc-css-text:focus{outline:2px solid #DB0011;outline-offset:-1px}
+dialog#hsbc-css-window .hsbc-css-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+dialog#hsbc-css-window :is(.hsbc-css-size,.hsbc-css-status,.hsbc-css-hint){color:#767676;font-size:12px;line-height:1.35}
+dialog#hsbc-css-window .hsbc-css-size.is-over{color:#DB0011;font-weight:700}
+dialog#hsbc-css-window .hsbc-css-confirm[hidden],dialog#hsbc-css-window .hsbc-css-actions[hidden],dialog#hsbc-css-window .hsbc-css-warn[hidden]{display:none}
+dialog#hsbc-css-window .hsbc-css-confirm{margin:0;padding:10px 0 0;border-top:1px solid #D7D8D6}
+dialog#hsbc-css-window .hsbc-css-confirm>p{margin:0 0 8px}
+dialog#hsbc-css-window .hsbc-css-warn{color:#DB0011}
+dialog#hsbc-css-window .hsbc-css-actions{display:flex;flex-wrap:wrap;gap:8px}
+dialog#hsbc-css-window .hsbc-css-actions>button{box-sizing:border-box;flex:0 1 auto;min-width:88px;height:36px;margin:0;padding:0 16px;border:1px solid #DB0011;border-radius:0;background:#fff;color:#DB0011;font-family:inherit;font-size:14px;cursor:pointer}
+dialog#hsbc-css-window .hsbc-css-actions>:is(.hsbc-css-apply,.hsbc-css-yes){background:#DB0011;color:#fff}
+dialog#hsbc-css-window .hsbc-css-actions>button:disabled{opacity:.45;cursor:default}
+dialog#hsbc-css-window .hsbc-css-actions>button:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}
+dialog#hsbc-css-window .hsbc-css-enable>input[type="checkbox"]{-webkit-appearance:auto!important;appearance:auto!important;accent-color:#DB0011!important;filter:none!important}
+
+/* 2026-12-02 1.0.69 Cards: custom card image without overlays + Card overlay setting + image buttons under the card */
+#hsbc-uk-app #hsbc-cards-page .hsbc-persona-card.has-upload.hsbc-card-ov-none::before{display:none!important}
+#hsbc-uk-app #hsbc-cards-page .hsbc-card-image-tools[hidden],#hsbc-uk-app #hsbc-cards-page .hsbc-card-image-tools [hidden]{display:none!important}
+#hsbc-uk-app #hsbc-cards-page .hsbc-card-image-tools{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important;width:min(100%,360px)!important;margin:4px auto 14px!important;padding:0 8px!important}
+#hsbc-uk-app #hsbc-cards-page .hsbc-card-image-buttons{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;margin:0!important}
+#hsbc-uk-app #hsbc-cards-page .hsbc-card-image-buttons>.hsbc-card-img-btn{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;height:32px!important;min-height:32px!important;margin:0!important;padding:0 14px!important;border:1px solid #DB0011!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;color:#DB0011!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;cursor:pointer!important}
+#hsbc-uk-app #hsbc-cards-page .hsbc-card-ov{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:6px 10px!important;margin:0!important}
+#hsbc-uk-app #hsbc-cards-page .hsbc-card-ov-label{color:#767676!important;font-size:13px!important;line-height:18px!important}
+#hsbc-uk-app #hsbc-cards-page .hsbc-card-ov-seg{display:grid!important;grid-template-columns:repeat(3,auto)!important;gap:0!important;margin:0!important}
+#hsbc-uk-app #hsbc-cards-page .hsbc-card-ov-seg>button{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;height:32px!important;min-height:32px!important;margin:0!important;padding:0 12px!important;border:1px solid #D7D8D6!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;color:#1a1a1a!important;font-size:13px!important;font-weight:400!important;line-height:1.2!important;white-space:nowrap!important;cursor:pointer!important}
+#hsbc-uk-app #hsbc-cards-page .hsbc-card-ov-seg>button+button{border-left:0!important}
+#hsbc-uk-app #hsbc-cards-page .hsbc-card-ov-seg>button[aria-checked="true"]{border-color:#DB0011!important;background:#DB0011!important;color:#fff!important;font-weight:600!important}
+#hsbc-uk-app #hsbc-cards-page :is(.hsbc-card-ov-seg>button,.hsbc-card-image-buttons>.hsbc-card-img-btn):focus-visible{outline:2px solid #DB0011!important;outline-offset:1px!important}
+
+/* 2026-12-02 1.0.70 Copy diagnostics (settings row + our own window) */
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-diag-row{display:grid!important;justify-items:start!important;gap:8px!important;margin:0 0 16px!important;padding:16px 0 0!important;border-top:1px solid #D7D8D6!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-diag-row>.hsbc-theme-label{margin:0!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-diag-open{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0 16px!important;border:1px solid #DB0011!important;border-radius:0!important;background:#fff!important;color:#DB0011!important;font-size:14px!important;box-shadow:none!important;cursor:pointer!important;max-width:100%!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-diag-open>.hsbc-diag-icon{flex:none!important;width:16px!important;height:16px!important}
+dialog#hsbc-diag-window.hsbc-diag-window[open]{box-sizing:border-box;display:flex;flex-direction:column;gap:10px;width:min(640px,calc(100vw - 24px));max-width:none;height:min(560px,calc(100dvh - 24px));max-height:none;margin:auto;padding:16px;border:0;border-radius:3px;background:#fff;color:#1a1a1a;box-shadow:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.4;text-align:start}
+dialog#hsbc-diag-window.hsbc-diag-window::backdrop{background:rgba(0,0,0,.45)}
+dialog#hsbc-diag-window>#hsbc-diag-title{font-size:16px;font-weight:700;padding:0 0 10px;border-bottom:1px solid #D7D8D6}
+dialog#hsbc-diag-window>:is(.hsbc-diag-note,.hsbc-diag-status){color:#767676;font-size:12px;line-height:1.35}
+dialog#hsbc-diag-window>.hsbc-diag-text{box-sizing:border-box;flex:1 1 auto;width:100%;min-height:120px;margin:0;padding:8px;border:1px solid #D7D8D6;border-radius:0;background:#F3F4F6;color:#1a1a1a;font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:12px;line-height:1.45;resize:none;overflow:auto}
+dialog#hsbc-diag-window>.hsbc-diag-actions{display:flex;flex-wrap:wrap;gap:8px}
+dialog#hsbc-diag-window>.hsbc-diag-actions>button{box-sizing:border-box;min-width:88px;height:36px;margin:0;padding:0 16px;border:1px solid #DB0011;border-radius:0;background:#fff;color:#DB0011;font-family:inherit;font-size:14px;cursor:pointer}
+dialog#hsbc-diag-window>.hsbc-diag-actions>.hsbc-diag-copy{background:#DB0011;color:#fff}
+dialog#hsbc-diag-window>.hsbc-diag-actions>button:focus-visible{outline:2px solid #1a1a1a;outline-offset:2px}
+
+/* 2026-12-02 1.0.74 settings notes (Custom CSS paused note, hand-edited loading-screen block) */
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-diag-row>.hsbc-diag-broken[hidden]{display:none!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-diag-row>.hsbc-diag-broken{color:#8a5a00!important}
+
+/* 2026-12-03 1.0.76 layout check: settings row, highlight layer, Diagnostics-mode floating button */
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-diag-row>.hsbc-lint-row{display:grid!important;justify-items:start!important;gap:8px!important;margin:4px 0 0!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-lint-row>:is(.hsbc-lint-run,.hsbc-lint-highlight){box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0 16px!important;border:1px solid #DB0011!important;border-radius:0!important;background:#fff!important;color:#DB0011!important;font-size:14px!important;box-shadow:none!important;cursor:pointer!important;max-width:100%!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-lint-row>.hsbc-lint-run>svg{flex:none!important;width:16px!important;height:16px!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-lint-row>[hidden]{display:none!important}
+#hsbc-lint-layer{position:fixed!important;inset:0!important;z-index:2147483646!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
+#hsbc-lint-layer>.hsbc-lint-box{position:fixed!important;box-sizing:border-box!important;border:2px solid #DB0011!important;background:rgba(219,0,17,.08)!important;pointer-events:none!important}
+#hsbc-diag-fab{position:fixed!important;left:12px!important;bottom:calc(84px + env(safe-area-inset-bottom))!important;z-index:2147483645!important;box-sizing:border-box!important;display:grid!important;place-items:center!important;width:40px!important;height:40px!important;margin:0!important;padding:0!important;border:1px solid #DB0011!important;border-radius:50%!important;background:#fff!important;color:#DB0011!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;cursor:pointer!important}
+/* 2026-12-03 1.0.79: neutral "Loading chat" note while the chat area is still empty after the welcome screen */
+#hsbc-uk-app #hsbc-chat-viewport>.hsbc-chat-wait{position:absolute!important;left:50%!important;top:45%!important;transform:translateX(-50%)!important;z-index:1!important;pointer-events:none!important;box-sizing:border-box!important;padding:8px 16px!important;border-radius:20px!important;background:#fff!important;color:#66727B!important;font-size:14px!important;line-height:20px!important;white-space:nowrap!important;opacity:1!important;transition:opacity .2s ease!important}
+#hsbc-uk-app #hsbc-chat-viewport>.hsbc-chat-wait.is-done{opacity:0!important}
+/* 2026-12-03 1.0.80: QR assistant proxy button in our footer (only while the add-on's own rocket button exists) */
+#hsbc-uk-app:not(#hsbc-m):not(#hsbc-n) #hsbc-footer>.hsbc-footer-left:has(>.hsbc-qr-rocket:not([hidden])){flex:0 0 auto!important;width:auto!important;max-width:none!important;gap:2px!important}
+#hsbc-uk-app:not(#hsbc-m):not(#hsbc-n) #hsbc-footer>.hsbc-footer-left>.hsbc-qr-rocket{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;width:36px!important;height:36px!important;min-width:36px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#1A1A1A!important;cursor:pointer!important}
+#hsbc-uk-app:not(#hsbc-m):not(#hsbc-n) #hsbc-footer>.hsbc-footer-left>.hsbc-qr-rocket[hidden]{display:none!important}
+#hsbc-uk-app:not(#hsbc-m):not(#hsbc-n) #hsbc-footer>.hsbc-footer-left>.hsbc-qr-rocket:focus-visible{outline:2px solid #1A1A1A!important;outline-offset:1px!important}
+/* 2026-12-03 1.0.80: RedBird Tools phone layout puts time / floor / timer / tokens in .rbt-mes-meta inside the native name line, which the
+   skin replaces: show only that line (native name parts stay hidden) */
+#hsbc-uk-app:not(#hsbc-m):not(#hsbc-n) #hsbc-chat-viewport #chat .mes .ch_name:has(.rbt-mes-meta){display:block!important;margin:0 0 4px!important;padding:0!important;border:0!important;background:none!important}
+#hsbc-uk-app:not(#hsbc-m):not(#hsbc-n) #hsbc-chat-viewport #chat .mes .ch_name:has(.rbt-mes-meta)>:not(:has(.rbt-mes-meta)){display:none!important}
+#hsbc-uk-app:not(#hsbc-m):not(#hsbc-n) #hsbc-chat-viewport #chat .mes .ch_name:has(.rbt-mes-meta) :has(>.rbt-mes-meta){display:block!important}
+#hsbc-uk-app:not(#hsbc-m):not(#hsbc-n) #hsbc-chat-viewport #chat .mes .ch_name:has(.rbt-mes-meta) :has(>.rbt-mes-meta)>:not(.rbt-mes-meta){display:none!important}
+#hsbc-uk-app:not(#hsbc-m):not(#hsbc-n) #hsbc-chat-viewport #chat .mes .ch_name .rbt-mes-meta{display:flex!important;flex-wrap:wrap!important;gap:0 8px!important;align-items:baseline!important}

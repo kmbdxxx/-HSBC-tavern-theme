@@ -4,3 +4,9 @@ node_modules/
 shots/
 dumps/
 backups/
+backup/
+out/
+report-*.txt
+# local test / build tools (not part of the theme)
+cdp-tool.cjs
+css-sync.cjs

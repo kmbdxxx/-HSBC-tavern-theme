@@ -2,52 +2,35 @@
 
 Repository: https://github.com/kmbdxxx/-HSBC-tavern-theme
 
-An unofficial, HSBC-UK-mobile-app-inspired skin for [SillyTavern](https://github.com/SillyTavern/SillyTavern).
-It wraps SillyTavern in a banking-app style shell while keeping every native SillyTavern feature reachable.
+An unofficial skin for [SillyTavern](https://github.com/SillyTavern/SillyTavern) inspired by the HSBC UK mobile app.
+It wraps SillyTavern in a banking-app style shell and keeps every native SillyTavern feature reachable.
 
 > **Disclaimer**
-> Unofficial fan-made theme for SillyTavern. Not affiliated with, endorsed by, or connected to HSBC Holdings plc or any HSBC group company.
-> HSBC and the hexagon logo are trademarks of their owners; no commercial use.
+> This is an unofficial, fan-made theme. It is not affiliated with, endorsed by, sponsored by or connected to HSBC Holdings plc
+> or any HSBC group company. HSBC, the hexagon logo and the card names and designs are trademarks of their owners; no commercial use.
+> The theme has **no real banking data and no banking functions**: it never connects to any bank. All balances, account numbers
+> and cards shown are decorative, and nothing in it is financial information.
+>
+> **免责声明**：这是非官方的粉丝自制主题，与汇丰（HSBC Holdings plc 及其任何集团公司）没有任何关联，也未获其认可或赞助。
+> HSBC、六边形标志以及卡片名称和图案归其所有者所有，不得用于商业用途。本主题**不含任何真实银行数据，也没有任何银行功能**，
+> 不会连接任何银行；界面上的余额、账号和卡片全部只是装饰。
 
 ## Features
 
-- Banking-app shell: header tabs (Home / Pay / Cards / Save & Invest), Library drawer, welcome screen, account tile with recent chats.
-- SillyTavern pages restyled in one flat look: Presets, API connections, Characters (list and editor), World Info, Extensions,
-  Backgrounds, Advanced formatting, User settings, popups and toasts.
-- Mobile layout (tested at 360-392 px wide) and desktop layout.
-- Quick Reply drawer: a thin handle on the line above the input bar; the Quick Reply buttons of all extensions flow in one wrapping row.
-  Can be switched to a plain always-visible strip.
-- Language option for the theme's own texts: English, 简体中文, 繁體中文, 粵語.
-- Stop button: while SillyTavern is generating, the send arrow turns into a stop button (forwards to SillyTavern's own stop).
-- Chinese Subtitles (Personas page): optional Chinese line under each action, in Simplified, Traditional or Cantonese wording to match the theme language. Off by default.
-- Popups: close buttons always reachable (Manage chat files: X pinned top-right, tap outside to close).
-- Chat input grows when other extensions fill it by code (e.g. suggested replies); one extra line of height before it scrolls.
-- Manage chat files on phones: centred panel, one content edge, X centred on the title line; Presets on phones: grouped prompts no longer indented.
-- Phones: the prompt edit (pencil) popup opens fully on screen (header with close X, fields scroll inside, Save always visible).
-- Products and services opens the current character's page first when a character chat is open; the list button still shows the list.
-- Manage extensions: extensions with an update get an amber dot and an "Update" tag next to the name; on phones the top buttons stack one per row and the third-party header no longer clips.
-- Presets: one column system for group rows and prompt rows (titles, handles, names and controls line up; 36px controls end at the content edge), also without the grouping extension.
-- Extensions > Regex: flat HSBC layout on the page content edge (red outlined buttons, 36px icon squares, flat group rows); stop button shows only a short rotating arc (no track ring).
-- Enter adds a new line by default (phone and desktop); send with the send button. Theme setting "Enter key sends message" restores sending on Enter.
-- Chat input: no scrollbar on phones, a 4px light scrollbar on desktop. Phones: the chat panel (or the Home tile) starts directly under the tab bar.
-- Extensions > Regex opens faster: off-screen script rows skip layout (same look).
-- Regex/ticket blocks that copy the message colour now get the skin ink (the hidden message template uses it). Desktop Presets: Multi-select and Remove selected buttons (removes prompts from the current list like the single remove icon).
-- No blurred text: the UI theme text shadow is switched off while the skin is on (also in other extensions' panels and toasts).
-- JS-Slash-Runner (Tavern Helper) windows (new script / folder, import, built-in library) open above the skin instead of underneath it.
-- Windows of any extension (also ones you install later) that would open underneath the skin are lifted above it automatically after each tap.
-- Faster typing (no per-key layout measuring; native input event coalesced), extension windows follow the skin palette, Home recent chats use SillyTavern's own Recent Chats data and order (open chat marked "Current").
-- Phones: typing in a popup (regex editor, prompt editor, Tavern Helper windows ...) no longer re-lays out the whole page when the keyboard opens/closes (no lag, no grey band).
-- Hairline 4px light-grey scrollbars everywhere; Bank A/C card keeps its gap under the tab bar on phones; consistent red for World Info chevrons and the Regex buttons.
-- Recent chats open the selected chat instead of creating an empty "….jsonl.jsonl" copy.
-- Loading screen: SillyTavern's loading popup shows the red HSBC welcome look (no white card flash); a marked block is kept in ST Custom CSS so it appears about 1 s after a reload.
-- Loading screen is a full copy of the welcome screen (greeting, Log on with, both buttons, in the skin language); the welcome screen enters by itself after 3 s.
-- Quick actions drawer by keyboard: Alt+Q opens/closes it from anywhere (also while typing), Space/Enter when nothing is focused, Esc closes; while open, 1-9 / 0 press its buttons left to right.
-- Older messages reachable again: the "Show more messages" button is shown (HSBC style) and messages hidden from the AI (ghost / /hide) are displayed like ST does.
-- Send arrow no longer turns into STOP while idle (e.g. before the API is connected); the skin palette replaces the user UI theme at the root (browser bar white); phone Extensions list: names readable, amber name + "Update available" line for pending updates.
-- API page: the custom-model pencil of other extensions (e.g. Vertex-Custom-Models) stays visible and is styled as a skin icon button; disabling or deleting the theme in the Extensions manager also removes its loading-screen block from Custom CSS.
-- Follows your own font: fonts from font add-ons or ST Custom CSS now apply to the whole skin (icons untouched); theme setting "Use my own font (follow ST / add-ons)", on by default, off = fixed HSBC font. Chat tools sheet lists every Magic Wand / Options entry of every extension (also ones added later), with their own icons; long lists scroll.
-- Theme settings: all switches aligned (box left of the label, helper text below); "Use custom font" opens a font picker (Auto, fonts from add-ons/themes, Custom CSS, SillyTavern, theme default Arial, or type a font name) with a live, wrapping preview; settings panel fully translated in all 4 languages (the language option covers only this theme's own text).
-- Welcome card image: choose your own picture for the welcome screen (stored in the extension settings), reset to default any time.
+- **Pages**: Home (welcome screen, account tile with recent chats), Pay, Cards (personas as cards), Save & Invest (extensions),
+  a Library drawer, and SillyTavern's own pages (Presets, API, Characters, World Info, Extensions, Backgrounds, Formatting,
+  User settings, popups and toasts) restyled in one flat look. Phone (360-392 px) and desktop layouts.
+- **Languages** for the theme's own text: English, 简体中文, 繁體中文, 粵語 (SillyTavern's interface keeps its own language setting).
+- **Chat appearance**: line spacing, quoted-text colour and italic, hide avatars.
+- **Custom CSS (HSBC)**: your own CSS, loaded after the skin. With "Prioritise my CSS automatically" (on by default) it wins without
+  `!important` (added for you at load time; your stored text is unchanged).
+- **Cards**: your own card picture, with a "Card overlay" choice (none / HSBC logo only / full marks).
+- **Send feedback**: while a reply is generating the send arrow becomes a red stop circle (forwards to SillyTavern's own stop).
+- **Enter key**: adds a new line by default; theme setting "Enter key sends message" sends on Enter.
+- **Diagnostics**: "Check layout of this screen" (finds overlapping / cut-off parts, small buttons, low contrast and says whether the
+  theme causes them) and "Copy diagnostics" (a short technical report for bug reports; no chats, names, keys or addresses).
+- **Auto-rescue**: only while SillyTavern is loading, and only on evidence that the load is stuck, the theme turns itself off in the
+  page and offers "Turn on again". URL switches: `?hsbc=off`, `?hsbc=reset`, `?hsbc=nocss` (see below).
 
 All options live in **Extensions → HSBC UK Theme Settings**.
 
@@ -56,27 +39,138 @@ All options live in **Extensions → HSBC UK Theme Settings**.
 - SillyTavern → **Extensions** → **Install extension** → paste this repository's URL, or
 - copy this folder to `SillyTavern/public/scripts/extensions/third-party/`.
 
-Reload SillyTavern afterwards.
+Reload SillyTavern afterwards. If an older copy is installed under a different folder name (for example `tavern-test`), remove it
+first so only one copy loads. Your theme preferences are kept.
 
-Updating from an older copy installed under a different folder name (for example `tavern-test`): disable or remove the old folder first,
-so that only one copy of the theme is loaded. Your theme preferences are kept (they are stored by key, not by folder name).
+Disable: Extensions → Manage extensions → switch the theme off and reload; SillyTavern's own look comes back unchanged.
+The theme does not modify SillyTavern's files. While it is on it hides your SillyTavern Custom CSS theme; that returns when it is off.
 
-## Tested with
+## Compatibility
 
-SillyTavern 1.19.0 (desktop browser and mobile browser).
+| | |
+|---|---|
+| SillyTavern | tested with 1.19.0 (desktop and mobile browsers) |
+| Browser / WebView | Chrome / WebView **86+** runs the theme; **105+** for the full look; **118+** for the Custom CSS (HSBC) box (it needs `@scope`) |
+| TauriTavern | expected to work. The red send circle follows several signals (generation events, `data-generating`, the native stop button, your tap). If something looks wrong, please report it with **Copy diagnostics** |
+| QR assistant ([uhhhh15/QR](https://github.com/uhhhh15/QR)) | supported: its rocket button appears in the theme's input bar and opens the assistant menu |
+| RedBird Tools | use it **with its shell off**. Its shell is a second full-screen interface that covers the theme. On phones its name-line info (floor, time, tokens) is shown |
+| claude-web | do not enable together with this theme (it is a second full-screen theme) |
+| Other extensions | content that other extensions put inside SillyTavern's native name line, message buttons or native send form is replaced by the skin by design; their own windows keep their own look |
+| Message Tree | a separate extension; this theme contains no Message Tree code |
 
-## Disable / uninstall
+## If the page will not open
 
-- Disable: Extensions → Manage extensions → switch the theme off, then reload. SillyTavern's own interface comes back unchanged.
-- Uninstall: delete the extension in Manage extensions (or remove its folder from `public/scripts/extensions/third-party/`) and reload.
+The theme checks itself while SillyTavern loads. If the load is stuck (no loading progress for 30 s while the page is visible, the theme
+cannot finish starting 30 s after SillyTavern is ready, the page froze for more than 10 s, the theme covers the screen, or it keeps
+throwing errors), it **turns itself off** in the page, without a reload and without changing your settings, and shows a message. The next visit also starts
+with the theme off, with a line in **Extensions**: "HSBC skin was turned off automatically" and a **Turn on again** button.
+A slow load, or a visit you left or reloaded, never turns the theme off, and once SillyTavern is open the theme never turns itself off.
 
-The theme does not modify SillyTavern's files. While it is active it hides your Custom CSS theme; it is restored when the theme is off.
+If you still cannot use SillyTavern, try these, in this order:
+
+1. Add `?hsbc=off` to the address, for example `http://127.0.0.1:8000/?hsbc=off`, and open it. The theme stays off for this visit;
+   it removes the parameter from the address at once, so a normal reload turns it on again. `?hsbc=reset` does the same and also
+   clears only the automatic turn-off flags and counters; it never touches your pictures (welcome screen, cards) or preferences. `#hsbc=off` works too.
+   `?hsbc=nocss` (or `#hsbc=nocss`) keeps the theme on but loads it without your HSBC Custom CSS for this visit (nothing is stored).
+2. Open SillyTavern in a private / incognito window. The theme then starts without the data it keeps in your normal browser.
+3. On the computer that runs the SillyTavern server, move the folder `-HSBC-tavern-theme` out of
+   `SillyTavern\public\scripts\extensions\third-party\` (or, if it was installed only for your user, out of
+   `SillyTavern\data\<user>\extensions\`), then reload the page. Move it back to use the theme again.
+4. When the page works again, you can switch the theme off in **Extensions → Manage extensions**.
+
+### 页面打不开时
+
+主题在 SillyTavern 加载时会自我检查。如果加载确实卡住了（页面可见时 30 秒没有任何加载进展、SillyTavern 就绪 30 秒后主题仍未启动完成、
+页面冻结超过 10 秒、主题挡住了屏幕，或者反复出错），它会在当前页面里**自动关闭**，不需要刷新，也不会修改你的设置，并弹出提示。下次打开时主题也会保持
+关闭，在**扩展**页里显示“HSBC 主题已被自动关闭”和**重新开启**按钮。
+加载慢、中途离开或刷新都不会让主题关闭；进入 SillyTavern 之后，主题也绝不会自动关闭。
+
+如果仍然无法使用 SillyTavern，请按顺序尝试：
+
+1. 在地址后面加上 `?hsbc=off`，例如 `http://127.0.0.1:8000/?hsbc=off`，然后打开。本次访问主题保持关闭；参数会立即从地址栏中移除，
+   所以正常刷新后主题会重新开启。`?hsbc=reset` 效果相同，并且只清除自动关闭的标记和计数，
+   绝不会动你的图片（欢迎页、卡片）或偏好设置。也可以用 `#hsbc=off`。
+   `?hsbc=nocss`（或 `#hsbc=nocss`）：主题保持开启，但本次访问不加载你的 HSBC 自定义 CSS（不保存任何内容）。
+2. 用无痕 / 隐私窗口打开 SillyTavern。这样主题启动时不会读取你平时浏览器里保存的数据。
+3. 在运行 SillyTavern 服务器的那台电脑上，把 `-HSBC-tavern-theme` 文件夹从
+   `SillyTavern\public\scripts\extensions\third-party\` 移出去（如果只为你的用户安装，则在 `SillyTavern\data\<用户名>\extensions\`），
+   然后刷新页面。想再用主题时把文件夹移回去即可。
+4. 页面恢复正常后，可以在 **扩展 → 管理扩展** 里关闭主题。
+
+## Customising
+
+While the theme is on it replaces SillyTavern's look, so rules in SillyTavern's own **Custom CSS** and some **UI Theme** settings
+(for example the quote colour) usually lose against it. Use these instead:
+
+- **Extensions → HSBC UK Theme Settings → Chat appearance**: line spacing, quoted-text style, hide avatars.
+- **Custom CSS (HSBC)** (same panel, *Edit custom CSS*): your CSS is loaded after the theme. Tick *Enable custom CSS*, paste, *Apply*.
+  With *Prioritise my CSS automatically* (on by default) you can paste CSS as it is: the theme adds `!important` for you and puts
+  it in its own cascade layer, so it wins over the skin (your text is stored unchanged). Turn the option off to get the plain behaviour,
+  where a rule may need `!important` to win. It never applies to SillyTavern's popups or to this window, and it is not loaded when
+  the theme is off (`?hsbc=off` or the automatic turn-off). Only paste CSS you trust.
+
+```css
+/* 1. More space between lines in messages */
+#hsbc-uk-app #hsbc-chat-viewport > #chat > .mes > .mes_block > .mes_text { line-height: 1.8 !important; }
+
+/* 2. Quoted text in dark green, not italic */
+#hsbc-chat-viewport #chat .mes_text q { color: #2e7d32 !important; font-style: normal !important; }
+
+/* 3. Larger message text on phones */
+@media (max-width: 640px) {
+  #hsbc-uk-app #hsbc-chat-viewport > #chat > .mes > .mes_block > .mes_text { font-size: 16px !important; }
+}
+```
+
+### 自定义外观
+
+主题开启时会替换 SillyTavern 的外观，所以 SillyTavern 自带的 **自定义 CSS** 和部分 **UI 主题** 设置（例如引用颜色）通常会被主题覆盖。请改用：
+
+- **扩展 → HSBC UK Theme Settings → 聊天外观**：行距、引号内文字样式、隐藏头像。
+- **自定义 CSS（HSBC）**（同一面板，点“编辑自定义 CSS”）：你的 CSS 在主题之后加载。勾选“启用自定义 CSS”，粘贴后点“应用”。
+  开启“自动优先使用我的 CSS”（默认开启）时可以直接粘贴：主题会替你加上 `!important` 并放进单独的层级，所以会盖过主题样式
+  （你保存的文字不会被改动）。关闭此选项则恢复普通行为，规则可能需要自己加 `!important` 才能生效。它不会作用于 SillyTavern 的弹窗和这个窗口本身；主题关闭时（`?hsbc=off` 或自动关闭）不会加载。只粘贴你信任的 CSS。
+
+上面三个例子同样适用：1. 加大消息行距；2. 引号内文字改为深绿色、不斜体；3. 手机上放大消息文字。
+
+With the automatic option on, the `!important` in the examples above is not needed.
+自动优先选项开启时，上面例子里的 `!important` 可以省略。
+
+## If a preset or add-on panel looks broken
+
+Open **Extensions → HSBC UK Theme Settings → Diagnostics** and press **Check layout of this screen** (for a SillyTavern window, first
+switch on *Diagnostics mode*: a small round button then appears that also works while the window is open). Then press **Copy diagnostics**
+and send the copied text. It lists overlapping or cut-off parts, too-small or crowded buttons and low contrast, with the theme rules
+involved and whether the theme causes them. It contains no chats, presets, names or addresses.
+
+### 预设或扩展面板显示错乱时
+
+打开 **扩展 → HSBC UK Theme Settings → 诊断信息**，点 **检查此画面的排版**（如果问题出现在 SillyTavern 的弹窗里，先开启“诊断模式”：
+会出现一个小圆按钮，弹窗打开时也能用）。然后点 **复制诊断信息**，把复制的文字发过来。里面列出重叠或被截断的部分、过小或挤在一起的按钮、
+对比度过低的文字，以及相关的主题规则和是否由主题造成。不包含聊天、预设、名字或地址。
 
 ## Known limitations
 
-- Other extensions' own windows and widgets keep their own look; some may appear different inside the theme.
-- The theme's language option translates only the theme's own texts, never SillyTavern's interface (set that in User Settings → Language).
-- Developer debug panel: off by default; it only appears when `localStorage` key `hsbc-tavern.debug` is set to `1`.
+- Card pictures are stored in the browser (about 5 MB per site). When it is full, the theme shows a message and keeps the last saved picture.
+- Text or watermarks that are part of your own picture cannot be removed by the theme; "Card overlay" only adds or hides the theme's marks.
+- Other extensions' own windows keep their own look; content they place inside the native parts the skin replaces (see Compatibility) is not shown.
+- The language option translates only the theme's own text, never SillyTavern's interface (set that in User Settings → Language).
+- Developer debug panel: off by default; it only appears when the `localStorage` key `hsbc-tavern.debug` is `1`.
+
+## Changelog
+
+### 1.1.42 (since 1.1.29)
+
+- Auto-rescue: if loading is clearly stuck, the theme switches itself off for that page and shows "Turn on again"; `?hsbc=off`, `?hsbc=reset` and `?hsbc=nocss` URL switches. Once SillyTavern is open it never switches itself off.
+- `?hsbc=reset` clears only the auto-off flags; your pictures and preferences are kept.
+- Chat appearance settings (line spacing, quoted-text style, hide avatars) and a Custom CSS (HSBC) window whose CSS wins over the skin automatically.
+- Cards: your own picture is shown alone, with a "Card overlay" choice and Replace / Remove buttons; a full browser storage shows a message instead of losing the saved picture.
+- "Copy diagnostics" and "Check layout of this screen" for bug reports.
+- The theme never deletes or rewrites your own Custom CSS text.
+- Fixed: a blank screen after pressing Enter on the welcome screen, and the welcome card that did not appear; a "Loading chat…" line shows while a slow chat opens.
+- Red send circle works with TauriTavern and when the native stop button is hidden; it no longer gets stuck.
+- Compatibility: QR assistant rocket button in the input bar, RedBird Tools name-line info on phones, other extensions' items in the chat area are no longer hidden.
+- Fixed: the setting "Enter key sends message" did nothing when switched on.
 
 ## License
 
