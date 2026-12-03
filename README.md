@@ -159,6 +159,10 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 ## Changelog
 
+### 1.1.43
+
+- Checkboxes in the Custom CSS (HSBC) window and the theme settings: one clean box (white with a light border; checked = red with a white tick), no double frame.
+
 ### 1.1.42 (since 1.1.29)
 
 - Auto-rescue: if loading is clearly stuck, the theme switches itself off for that page and shows "Turn on again"; `?hsbc=off`, `?hsbc=reset` and `?hsbc=nocss` URL switches. Once SillyTavern is open it never switches itself off.
