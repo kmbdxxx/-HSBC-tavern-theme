@@ -159,6 +159,12 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 ## Changelog
 
+### 1.1.44
+
+- Theme settings are now collapsible groups (Language, Chat appearance, Chat input, Pictures, Custom CSS, Diagnostics & repair); open / closed is remembered in this browser.
+- New Font setting in Chat appearance: chat messages only or the whole app, Default / system sans-serif / serif / monospace / any installed font, text size (12-24 px for messages, 85-130 % for the whole app). Replaces the old "Use custom font" switch (its choice is kept).
+- Custom CSS (HSBC): font-family / font-size / font on html, body, :root or * now apply to the whole app (icons keep their font); a font set on .mes_text now reaches the whole message text.
+
 ### 1.1.43
 
 - Checkboxes in the Custom CSS (HSBC) window and the theme settings: one clean box (white with a light border; checked = red with a white tick), no double frame.

@@ -1,4 +1,4 @@
-/* hsbc-version: 1.1.43 */
+/* hsbc-version: 1.1.44 */
 :root{--hsbc-red:#DB0011;--hsbc-ink:#222;--hsbc-slate:#333E48;--hsbc-bg:#F3F4F6;--hsbc-light:#EAECEF;--hsbc-line:#E2E5E8;--hsbc-white:#fff}
 #hsbc-uk-app,#hsbc-uk-app *{box-sizing:border-box!important;text-shadow:none!important}
 #hsbc-uk-app,#hsbc-uk-app *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not([class*="fa-"]):not(i):not(:where(html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe),html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe) *)){font-family:Arial,"Noto Sans",sans-serif!important}
@@ -3736,3 +3736,43 @@ dialog#hsbc-css-window .hsbc-css-enable{min-height:24px}
   :is(dialog#hsbc-css-window .hsbc-css-enable,#hsbc-uk-app:not(#hsbc-m):not(#hsbc-n):not(#hsbc-o) #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings label.hsbc-theme-switch)>input[type="checkbox"]:checked{border-color:CanvasText!important;background:CanvasText url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.6 8.4l3 3 5.8-6.2' fill='none' stroke='Canvas' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% 70% no-repeat!important}
   :is(dialog#hsbc-css-window .hsbc-css-enable,#hsbc-uk-app:not(#hsbc-m):not(#hsbc-n):not(#hsbc-o) #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings label.hsbc-theme-switch)>input[type="checkbox"]:focus-visible{outline-color:Highlight!important}
 }
+
+/* 2026-12-03 1.0.83 collapsible settings groups + Font setting */
+/* A. Groups of HSBC UK Theme Settings (index.js hsbcSgHtml): white blocks, thin #D7D8D6 dividers, full-width 48px header button,
+   title ink, chevron = our inline SVG in red (rotates when open). Region height 0fr -> 1fr in 180 ms (none with reduced motion);
+   closed regions are [hidden] (display:none). Rows inside a group lose their own top divider (the group divider replaces it). */
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg{display:block!important;margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid #D7D8D6!important;background:#fff!important;box-shadow:none!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg:first-of-type{border-top:1px solid #D7D8D6!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg>.hsbc-sg-h{display:block!important;margin:0!important;padding:0!important;border:0!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg>.hsbc-sg-h>.hsbc-sg-btn{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-width:0!important;min-height:48px!important;height:auto!important;margin:0!important;padding:12px 4px!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;color:#1a1a1a!important;font-size:16px!important;font-weight:700!important;line-height:22px!important;text-align:left!important;cursor:pointer!important;opacity:1!important;filter:none!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg>.hsbc-sg-h>.hsbc-sg-btn:focus-visible{outline:2px solid #DB0011!important;outline-offset:-2px!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg>.hsbc-sg-h>.hsbc-sg-btn[aria-expanded="true"]>.hsbc-sg-title{color:#DB0011!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg-btn>.hsbc-sg-title{flex:1 1 auto!important;min-width:0!important;margin:0!important;overflow-wrap:anywhere!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg-btn>.hsbc-sg-chev{flex:none!important;display:block!important;width:20px!important;height:20px!important;margin:0!important;color:#DB0011!important;transition:transform .18s ease!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg-btn[aria-expanded="true"]>.hsbc-sg-chev{transform:rotate(180deg)!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg>.hsbc-sg-body{display:grid!important;grid-template-rows:0fr!important;margin:0!important;padding:0!important;border:0!important;transition:grid-template-rows .18s ease!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg>.hsbc-sg-body[hidden]{display:none!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg.is-open>.hsbc-sg-body{grid-template-rows:1fr!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg>.hsbc-sg-body>.hsbc-sg-clip{min-height:0!important;overflow:hidden!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg.is-open.is-done>.hsbc-sg-body>.hsbc-sg-clip{overflow:visible!important}
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg-clip>.hsbc-sg-inner{display:block!important;margin:0!important;padding:4px 4px 16px!important}
+@media (prefers-reduced-motion:reduce){#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg>.hsbc-sg-body,#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg-btn>.hsbc-sg-chev{transition:none!important}}
+#hsbc-uk-app:not(#hsbc-m) #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg-inner>:is(.hsbc-cs,.hsbc-ucss-row,.hsbc-diag-row){margin:0!important;padding:0!important;border-top:0!important}
+#hsbc-uk-app:not(#hsbc-m) #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-sg-inner>.hsbc-theme-row:last-child{margin-bottom:0!important}
+/* B. Font block at the top of Chat appearance (scope, family, custom name, text size, preview), divider under it */
+#hsbc-uk-app:not(#hsbc-m) #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs>.hsbc-theme-fontpanel{display:block!important;margin:0 0 16px!important;padding:0 0 16px!important;border:0!important;border-bottom:1px solid #D7D8D6!important}
+#hsbc-uk-app:not(#hsbc-m) #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-cs>.hsbc-theme-fontpanel>.hsbc-theme-fontpanel-clip{overflow:visible!important}
+#hsbc-uk-app:not(#hsbc-m) #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-theme-fontpanel-body>.hsbc-cs-title{display:block!important;margin:0!important}
+#hsbc-uk-app:not(#hsbc-m) #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-theme-fontpanel-body>.hsbc-theme-font-size{display:flex!important;flex-direction:column!important;gap:6px!important;margin:0!important;padding:0!important;cursor:default!important}
+#hsbc-uk-app:not(#hsbc-m) #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-theme-font-size>.hsbc-theme-font-size-row{display:flex!important;align-items:center!important;gap:8px!important;margin:0!important}
+#hsbc-uk-app:not(#hsbc-m) #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-theme-font-size-row>input[type="number"]{box-sizing:border-box!important;flex:none!important;width:96px!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0 10px!important;border:1px solid #D7D8D6!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;color:#1a1a1a!important;font-size:14px!important}
+#hsbc-uk-app:not(#hsbc-m) #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-theme-font-size-row>input[type="number"]:focus-visible{outline:2px solid #DB0011!important;outline-offset:2px!important}
+#hsbc-uk-app:not(#hsbc-m) #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-theme-font-size-row>.hsbc-theme-font-unit{color:#767676!important;font-size:14px!important;line-height:20px!important}
+#hsbc-uk-app:not(#hsbc-m) #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-theme-font-size>.hsbc-theme-font-size-help{display:block!important;margin:0!important;color:#767676!important;font-size:13px!important;line-height:18px!important}
+/* Message text size (Font, "Chat messages only"): html.hsbc-fsize-chat + --hsbc-user-font-size set by index.js; nothing set = no class */
+html.hsbc-skin-on.hsbc-fsize-chat #hsbc-uk-app:not(#hsbc-m) #hsbc-chat-viewport>#chat>.mes>.mes_block>.mes_text,html.hsbc-skin-on.hsbc-fsize-chat #hsbc-uk-app:not(#hsbc-m) #hsbc-chat-viewport #chat .mes .mes_text,html.hsbc-skin-on.hsbc-fsize-chat #hsbc-uk-app:not(#hsbc-m) #hsbc-chat-viewport #chat .mes .edit_textarea{font-size:var(--hsbc-user-font-size,15px)!important}
+/* Whole-app text size: SillyTavern's own base size follows the scale (the skin's px rules are scaled by the generated #hsbc-font-scale-css) */
+html.hsbc-skin-on.hsbc-fscale{--mainFontSize:calc(var(--fontScale,1) * 15px * var(--hsbc-font-scale,1))!important}
+/* Message text: the elements inside .mes_text inherit its font-family instead of each getting Arial again (same element list as line 31,
+   so the computed font is unchanged: Arial through .mes_text). A font set on .mes_text (Font setting or Custom CSS) now reaches the text. */
+html #hsbc-chat-viewport #chat .mes .mes_text *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not([class*="fa-"]):not(i):not(:where(html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe),html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe) *)){font-family:inherit!important}
