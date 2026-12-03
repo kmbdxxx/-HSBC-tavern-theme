@@ -159,6 +159,10 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 ## Changelog
 
+### 1.1.45
+
+- Fix: a settings group header needed two taps to open (the first tap opened it and closed it again).
+
 ### 1.1.44
 
 - Theme settings are now collapsible groups (Language, Chat appearance, Chat input, Pictures, Custom CSS, Diagnostics & repair); open / closed is remembered in this browser.

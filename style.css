@@ -1,4 +1,4 @@
-/* hsbc-version: 1.1.44 */
+/* hsbc-version: 1.1.45 */
 :root{--hsbc-red:#DB0011;--hsbc-ink:#222;--hsbc-slate:#333E48;--hsbc-bg:#F3F4F6;--hsbc-light:#EAECEF;--hsbc-line:#E2E5E8;--hsbc-white:#fff}
 #hsbc-uk-app,#hsbc-uk-app *{box-sizing:border-box!important;text-shadow:none!important}
 #hsbc-uk-app,#hsbc-uk-app *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not([class*="fa-"]):not(i):not(:where(html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe),html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe) *)){font-family:Arial,"Noto Sans",sans-serif!important}
