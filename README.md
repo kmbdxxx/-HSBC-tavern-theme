@@ -159,6 +159,15 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 ## Changelog
 
+### 1.1.47
+
+- Cards page: new "Locked characters (N)" section below Global Settings. It lists the characters and groups the selected persona is locked to, and shows whether the persona is locked to the current chat and whether it is the default persona. Read-only, collapsed by default, updates when you switch persona or lock / unlock with SillyTavern's own buttons.
+
+### 1.1.46
+
+- New colour field in the settings (colour swatch + hex code box + Reset), now used for the quoted-text colour. Codes like `#fff`, `fff` or `#FFFFFF` work; an invalid code is marked red and not applied.
+- New "Message text colour" in Chat appearance: Default (skin), any colour, or three quick colours (soft white, light grey, warm). It changes only plain message text; quotes, links and blocks with their own colour keep theirs. A small note appears when the colour has low contrast with the background. "Restore defaults" clears it.
+
 ### 1.1.45
 
 - Fix: a settings group header needed two taps to open (the first tap opened it and closed it again).
