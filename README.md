@@ -160,6 +160,11 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 ## Changelog
 
+### 1.1.57
+
+- Presets, 酒馆盒子 groups on TauriTavern: a group split by TauriTavern's Agent rows (Agent System Prompt / Agent Task) no longer shows a second "（续）" header; the first header already controls the whole group. Display only.
+- 预设页酒馆盒子分组（TauriTavern）：被 TT 的 Agent 行（Agent System Prompt / Agent Task）切开的分组不再出现第二个「（续）」标题；第一个标题本来就控制整个分组。只影响显示。
+
 ### 1.1.56
 
 - Sliders: one lighter look everywhere the theme styles a slider (Presets, User settings, World Info, talkativeness): a 2 px grey track with the red filled part and a small 8x20 red rectangular handle; the grab area stays 32 px high (40 px on phones); grey when disabled.

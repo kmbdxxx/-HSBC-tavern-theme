@@ -1,4 +1,4 @@
-/* hsbc-version: 1.1.56 */
+/* hsbc-version: 1.1.57 */
 :root{--hsbc-red:#DB0011;--hsbc-ink:#222;--hsbc-slate:#333E48;--hsbc-bg:#F3F4F6;--hsbc-light:#EAECEF;--hsbc-line:#E2E5E8;--hsbc-white:#fff}
 #hsbc-uk-app,#hsbc-uk-app *{box-sizing:border-box!important;text-shadow:none!important}
 #hsbc-uk-app,#hsbc-uk-app *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not([class*="fa-"]):not(i):not(:where(html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe),html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe) *)){font-family:Arial,"Noto Sans",sans-serif!important}
@@ -4078,3 +4078,6 @@ html.hsbc-skin-on body.hsbc-ui-mounted #character_popup:not(#hsbc-m) #talkativen
 html.hsbc-skin-on #hsbc-uk-app:not(#hsbc-m):not(#hsbc-n) #hsbc-native-host>#left-nav-panel input[type="range"]{display:block!important}
 html.hsbc-skin-on #hsbc-uk-app:not(#hsbc-m) #hsbc-native-host>.hsbc-native-panel:not(#left-nav-panel) .range-block-range>input[type="range"]{display:block!important}
 @media (max-width: 640px){html.hsbc-skin-on #hsbc-uk-app:not(#hsbc-m) #hsbc-native-host>.hsbc-native-panel:not(#left-nav-panel) input[type="range"],html.hsbc-skin-on #hsbc-uk-app:not(#hsbc-m):not(#hsbc-n) #hsbc-native-host>#left-nav-panel input[type="range"],html.hsbc-skin-on body.hsbc-ui-mounted #character_popup:not(#hsbc-m) #talkativeness_slider{height:40px!important;min-height:40px!important}}
+/* 1.0.106 (skin 1.1.57) - 2026-12-05: 酒馆盒子 "（续）" continuation group header (marked data-hsbc-ng-cont by the JS block
+   "1.0.106 group continuation"): hidden, DOM kept; its controls duplicate the first header of the same group. */
+html.hsbc-skin-on #hsbc-uk-app:not(#hsbc-m):not(#hsbc-n) #hsbc-native-host > #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list.pcm-native-groups:not(#hsbc-o):not(#hsbc-p):not(#hsbc-q) > li.pcm-ng-header[data-hsbc-ng-cont]{display:none!important}
