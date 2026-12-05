@@ -160,6 +160,11 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 ## Changelog
 
+### 1.1.53
+
+- Long chats: messages away from the screen are no longer laid out or painted (Settings → Chat input → "Long chats: draw only messages on screen", on by default). Opening a chat of very long messages is about 20-30% faster on a slow phone; scrolling and the scrollbar stay as before. Steps aside when the 柏宝箱 (BaiBai Toolkit) long-chat option is already active.
+- 长聊天：屏幕外的楼层不再排版和绘制（设置 → 聊天输入 →「长聊天：只绘制屏幕上的楼层」，默认开启）。慢手机上打开超长楼层的聊天快约 20–30%，滚动和滚动条不变。柏宝箱的长聊天优化已生效时自动让位。
+
 ### 1.1.52 (release; since 1.1.47)
 
 - Summary of 1.1.48-1.1.52: TauriTavern fixes (Extensions page, Settings switches, Sync dialog), phone fixes (pop-up button rows, Backgrounds buttons, Manage extensions rows, notifications at the top), desktop chat without the grey strip under the top bar, and the real theme version in the Library.

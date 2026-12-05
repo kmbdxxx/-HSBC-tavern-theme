@@ -1,4 +1,4 @@
-/* hsbc-version: 1.1.52 */
+/* hsbc-version: 1.1.53 */
 :root{--hsbc-red:#DB0011;--hsbc-ink:#222;--hsbc-slate:#333E48;--hsbc-bg:#F3F4F6;--hsbc-light:#EAECEF;--hsbc-line:#E2E5E8;--hsbc-white:#fff}
 #hsbc-uk-app,#hsbc-uk-app *{box-sizing:border-box!important;text-shadow:none!important}
 #hsbc-uk-app,#hsbc-uk-app *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not([class*="fa-"]):not(i):not(:where(html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe),html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe) *)){font-family:Arial,"Noto Sans",sans-serif!important}
@@ -3926,3 +3926,11 @@ body.hsbc-ui-mounted dialog.popup:has(.extensions_info):not(#hsbc-x) .extension_
 
 /* 1.0.100 Library version label: the localised word must not make the line taller (Chinese fallback fonts have a taller line box) - 2026-12-05 */
 #hsbc-library-overlay .hsbc-library-footer>small>span[data-hsbc-i18n="lib.version"]{line-height:1!important}
+
+/* 1.1.53 long-chat rendering - 2026-12-05: messages away from the screen skip layout and paint (theme setting, default on).
+   Not on the last 4 messages, a message being edited, or one holding focus. --hsbc-lcr-h = last real height or an estimate, set by index.js (no "auto": ST inserts a message empty, so the
+   remembered size would be that of the empty message). */
+html.hsbc-lcr #hsbc-chat-viewport #chat>.mes:not(:nth-last-child(-n+4 of .mes)):not(:has(#curEditTextarea)):not(:focus-within){content-visibility:auto;contain-intrinsic-size:none var(--hsbc-lcr-h,640px)}
+/* 1.1.53 long-chat rendering: while a message is skipped its height comes from min-height (Chrome remembers the size of the
+   first, possibly collapsed, draw and would use that instead of contain-intrinsic-size) */
+html.hsbc-lcr #hsbc-chat-viewport #chat>.mes.hsbc-lcr-skip{min-height:var(--hsbc-lcr-h,640px)}
