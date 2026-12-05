@@ -160,6 +160,13 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 ## Changelog
 
+### 1.1.55
+
+- Presets page redesigned for 柏宝箱 "预设界面折叠" OFF (the folded layout is unchanged): white section cards with hairline rows; single-value settings show the label left and the value right; sliders and long controls take the full width; hints are grey (red only for warnings); checkboxes line up with their text; one grey style for info / help / reset icons; drawn chevrons on the collapsible rows; header buttons 36x36; desktop column capped at 1040 px.
+- Prompt list: one row height, no striping, red-on group switches (酒馆盒子), grey 36 px icon buttons; collapsing a 酒馆盒子 group works again. TauriTavern's request-parameter manager fitted.
+- 预设页（柏宝箱「预设界面折叠」关闭时；折叠时的样子不变）重新设计：白色分区卡片、细线分行；单值设置标签在左、数值在右，滑块和长控件占整行；说明文字为灰色（只有警告是红色）；复选框与文字对齐；信息/帮助/移除图标统一为灰色；折叠行使用绘制的箭头；顶部按钮 36x36；桌面内容宽度上限 1040 px。
+- 提示词列表：统一行高、无条纹、酒馆盒子分组开关红色为开、图标按钮灰色 36 px；酒馆盒子分组可以正常折叠。适配 TauriTavern 的请求参数管理。
+
 ### 1.1.54
 
 - Preset guard (Settings → Chat input → "Protect Chat Completion presets from becoming empty", on by default): SillyTavern renames a Chat Completion preset in three steps, and if the last one is cut off the new preset keeps only its extension data, so switching to it changes nothing. The theme now keeps a copy of the preset before the rename (also across a page reload) and puts the content back if needed. On load it warns once about presets that contain no prompts, and when you switch to one.
