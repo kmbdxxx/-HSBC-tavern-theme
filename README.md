@@ -160,6 +160,11 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 ## Changelog
 
+### 1.1.54
+
+- Preset guard (Settings → Chat input → "Protect Chat Completion presets from becoming empty", on by default): SillyTavern renames a Chat Completion preset in three steps, and if the last one is cut off the new preset keeps only its extension data, so switching to it changes nothing. The theme now keeps a copy of the preset before the rename (also across a page reload) and puts the content back if needed. On load it warns once about presets that contain no prompts, and when you switch to one.
+- 预设保护（设置 → 聊天输入 →「防止对话补全预设变成空壳」，默认开启）：ST 给对话补全预设改名分三步，最后一步被打断时新预设只剩扩展数据，切换过去什么都不变。现在改名前会先留一份副本（刷新页面后也在），需要时自动补回。加载时会提醒一次哪些预设没有提示词，切换到空壳预设时也会提醒。
+
 ### 1.1.53
 
 - Long chats: messages away from the screen are no longer laid out or painted (Settings → Chat input → "Long chats: draw only messages on screen", on by default). Opening a chat of very long messages is about 20-30% faster on a slow phone; scrolling and the scrollbar stay as before. Steps aside when the 柏宝箱 (BaiBai Toolkit) long-chat option is already active.
