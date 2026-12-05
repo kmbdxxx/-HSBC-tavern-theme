@@ -160,6 +160,11 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 ## Changelog
 
+### 1.1.58
+
+- Presets page looks the same with 柏宝箱 "预设界面折叠" ON or OFF: with it OFF the theme adds its own "Preset settings" row that folds the settings (collapsed by default, remembers your choice); with it ON, 柏宝箱's row and settings use the same cards and rows, and its group list uses the same prompt-list look (grey icons, red-on switches).
+- 预设页在柏宝箱「预设界面折叠」开或关时看起来一样：关闭时由主题提供「预设设置」折叠行（默认收起，记住你的选择）；打开时柏宝箱的折叠行和设置使用相同的卡片和行样式，它的分组列表也使用同样的提示词列表外观（灰色图标、红色开关）。
+
 ### 1.1.57
 
 - Presets, 酒馆盒子 groups on TauriTavern: a group split by TauriTavern's Agent rows (Agent System Prompt / Agent Task) no longer shows a second "（续）" header; the first header already controls the whole group. Display only.
