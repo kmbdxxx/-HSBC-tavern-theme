@@ -160,6 +160,11 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 ## Changelog
 
+### 1.1.56
+
+- Sliders: one lighter look everywhere the theme styles a slider (Presets, User settings, World Info, talkativeness): a 2 px grey track with the red filled part and a small 8x20 red rectangular handle; the grab area stays 32 px high (40 px on phones); grey when disabled.
+- 滑块：主题样式的所有滑块（预设、用户设置、世界书、健谈度）统一为更轻的样式：2 px 灰色轨道加红色已选部分、8x20 的红色方形滑块；可拖动区域仍有 32 px 高（手机 40 px）；禁用时为灰色。
+
 ### 1.1.55
 
 - Presets page redesigned for 柏宝箱 "预设界面折叠" OFF (the folded layout is unchanged): white section cards with hairline rows; single-value settings show the label left and the value right; sliders and long controls take the full width; hints are grey (red only for warnings); checkboxes line up with their text; one grey style for info / help / reset icons; drawn chevrons on the collapsible rows; header buttons 36x36; desktop column capped at 1040 px.
