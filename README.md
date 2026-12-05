@@ -49,9 +49,9 @@ The theme does not modify SillyTavern's files. While it is on it hides your Sill
 
 | | |
 |---|---|
-| SillyTavern | tested with 1.19.0 (desktop and mobile browsers) |
+| SillyTavern | tested on 1.19-based builds (desktop and mobile browsers) |
 | Browser / WebView | Chrome / WebView **86+** runs the theme; **105+** for the full look; **118+** for the Custom CSS (HSBC) box (it needs `@scope`) |
-| TauriTavern | expected to work. The red send circle follows several signals (generation events, `data-generating`, the native stop button, your tap). If something looks wrong, please report it with **Copy diagnostics** |
+| TauriTavern | tested on the desktop app 2.5.x (Windows); Android only partly tested on a real phone. The red send circle follows several signals (generation events, `data-generating`, the native stop button, your tap). If something looks wrong, please report it with **Copy diagnostics** |
 | QR assistant ([uhhhh15/QR](https://github.com/uhhhh15/QR)) | supported: its rocket button appears in the theme's input bar and opens the assistant menu |
 | RedBird Tools | use it **with its shell off**. Its shell is a second full-screen interface that covers the theme. On phones its name-line info (floor, time, tokens) is shown |
 | claude-web | do not enable together with this theme (it is a second full-screen theme) |
@@ -70,7 +70,7 @@ If you still cannot use SillyTavern, try these, in this order:
 
 1. Add `?hsbc=off` to the address, for example `http://127.0.0.1:8000/?hsbc=off`, and open it. The theme stays off for this visit;
    it removes the parameter from the address at once, so a normal reload turns it on again. `?hsbc=reset` does the same and also
-   clears only the automatic turn-off flags and counters; it never touches your pictures (welcome screen, cards) or preferences. `#hsbc=off` works too.
+   clears only the automatic turn-off flags and counters; it never touches your pictures (welcome screen, cards) or preferences. `#hsbc=off` works too; `?hsbc=safe` is the same as `?hsbc=off`.
    `?hsbc=nocss` (or `#hsbc=nocss`) keeps the theme on but loads it without your HSBC Custom CSS for this visit (nothing is stored).
 2. Open SillyTavern in a private / incognito window. The theme then starts without the data it keeps in your normal browser.
 3. On the computer that runs the SillyTavern server, move the folder `-HSBC-tavern-theme` out of
@@ -89,7 +89,7 @@ If you still cannot use SillyTavern, try these, in this order:
 
 1. 在地址后面加上 `?hsbc=off`，例如 `http://127.0.0.1:8000/?hsbc=off`，然后打开。本次访问主题保持关闭；参数会立即从地址栏中移除，
    所以正常刷新后主题会重新开启。`?hsbc=reset` 效果相同，并且只清除自动关闭的标记和计数，
-   绝不会动你的图片（欢迎页、卡片）或偏好设置。也可以用 `#hsbc=off`。
+   绝不会动你的图片（欢迎页、卡片）或偏好设置。也可以用 `#hsbc=off`；`?hsbc=safe` 与 `?hsbc=off` 相同。
    `?hsbc=nocss`（或 `#hsbc=nocss`）：主题保持开启，但本次访问不加载你的 HSBC 自定义 CSS（不保存任何内容）。
 2. 用无痕 / 隐私窗口打开 SillyTavern。这样主题启动时不会读取你平时浏览器里保存的数据。
 3. 在运行 SillyTavern 服务器的那台电脑上，把 `-HSBC-tavern-theme` 文件夹从
@@ -153,11 +153,36 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 - Card pictures are stored in the browser (about 5 MB per site). When it is full, the theme shows a message and keeps the last saved picture.
 - Text or watermarks that are part of your own picture cannot be removed by the theme; "Card overlay" only adds or hides the theme's marks.
-- Other extensions' own windows keep their own look; content they place inside the native parts the skin replaces (see Compatibility) is not shown.
+- Other extensions' own windows keep their own look, so they may look different from the theme; content they place inside the native parts the skin replaces (see Compatibility) is not shown.
+- If the theme gets in the way, the address switches `?hsbc=off`, `?hsbc=safe`, `?hsbc=reset` and `?hsbc=nocss` help (see "If the page will not open").
 - The language option translates only the theme's own text, never SillyTavern's interface (set that in User Settings → Language).
 - Developer debug panel: off by default; it only appears when the `localStorage` key `hsbc-tavern.debug` is `1`.
 
 ## Changelog
+
+### 1.1.52 (release; since 1.1.47)
+
+- Summary of 1.1.48-1.1.52: TauriTavern fixes (Extensions page, Settings switches, Sync dialog), phone fixes (pop-up button rows, Backgrounds buttons, Manage extensions rows, notifications at the top), desktop chat without the grey strip under the top bar, and the real theme version in the Library.
+- 摘要（1.1.48-1.1.52）：TauriTavern 修复（扩展页、设置开关、同步窗口）；手机修复（弹窗按钮行、背景页按钮、管理扩展列表、通知显示在顶部）；电脑端聊天区顶部不再有灰条；服务目录显示主题的真实版本号。
+- Library: the version line above Log off now shows the theme's own version (from its manifest) instead of a made-up build number; the word "Version" follows the theme language.
+
+### 1.1.51
+
+- Desktop chat: the white chat area now starts right under the top bar (no grey strip above it); messages stay where they were and scroll under the top bar.
+
+### 1.1.50
+
+- Manage extensions: the "Update available" button only shows when an update really exists (it showed on every row). On phones, extension names use up to two lines and the version is shown under the name.
+- Phone: the Close / Cancel row of every pop-up window is centred again (it was shifted to the left); Backgrounds buttons are icon-only squares, like in SillyTavern.
+
+### 1.1.49
+
+- TauriTavern Settings window: the on/off switches are whole again (the knob stays inside the track; red = on, grey = off) and the window is no longer cut off at the right.
+
+### 1.1.48
+
+- TauriTavern fixes: a click on an empty area no longer blanks the Extensions page or hides Global Settings on the Cards page; checked boxes on Security and fraud have one red; the Sync dialog on phones is centred with normal-size buttons; the Backgrounds "New folder" button fits its label.
+- Phone: notifications appear at the top of the screen, without another add-on's icon over the title; the persona action buttons line up in both columns.
 
 ### 1.1.47
 

@@ -1,4 +1,4 @@
-/* hsbc-version: 1.1.47 */
+/* hsbc-version: 1.1.52 */
 :root{--hsbc-red:#DB0011;--hsbc-ink:#222;--hsbc-slate:#333E48;--hsbc-bg:#F3F4F6;--hsbc-light:#EAECEF;--hsbc-line:#E2E5E8;--hsbc-white:#fff}
 #hsbc-uk-app,#hsbc-uk-app *{box-sizing:border-box!important;text-shadow:none!important}
 #hsbc-uk-app,#hsbc-uk-app *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not([class*="fa-"]):not(i):not(:where(html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe),html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe) *)){font-family:Arial,"Noto Sans",sans-serif!important}
@@ -3834,3 +3834,95 @@ html.hsbc-skin-on #hsbc-uk-app #hsbc-chat-viewport>#chat>.mes>.mes_block>.mes_te
 #hsbc-uk-app #hsbc-cards-page>.hsbc-plock .hsbc-plock-name{flex:1 1 auto!important;min-width:0!important;color:#1a1a1a!important;font-size:14px!important;line-height:20px!important;overflow-wrap:anywhere!important;word-break:normal!important}
 #hsbc-uk-app #hsbc-cards-page>.hsbc-plock .hsbc-plock-row.is-unknown>.hsbc-plock-name{color:#767676!important;font-style:italic!important}
 #hsbc-uk-app #hsbc-cards-page>.hsbc-plock .hsbc-plock-tag{flex:none!important;margin:0!important;padding:2px 6px!important;border:1px solid #D7D8D6!important;border-radius:2px!important;color:#767676!important;font-size:12px!important;line-height:16px!important}
+
+/* 1.0.94 TauriTavern compatibility — 2026-12-05 */
+/* Items 2 + 3: TauriTavern hides a closed drawer with clip-path / translate (TT style.css .drawer-content.closedDrawer, var
+   --tt-drawer-hidden-clip: inset(0 0 100% 0)) instead of display:none. ST's own click-outside handler adds .closedDrawer to the panel
+   hosted in a skin page, so in TT the hosted page (Extensions, persona Global Settings, ...) was clipped away. The skin already keeps
+   hosted panels visible (display/visibility/opacity); now also clip-path and translate. No effect in ST (ST sets neither). */
+#hsbc-subpage .hsbc-native-panel.drawer-content:is(.openDrawer,.closedDrawer){clip-path:none!important;translate:none!important}
+/* Item 4: TT marks the Advanced Formatting fields Chat Completion does not use ([data-cc-null], body[data-main-api="openai"]) with
+   opacity .5 + grayscale(.5); the skin reset the opacity of labels only, so checked boxes there turned dark crimson. Same look as ST. */
+#hsbc-uk-app #hsbc-native-host>#AdvancedFormatting [data-cc-null]{opacity:1!important;filter:none!important}
+/* Item 5: another add-on (RedBird Tools "look", html.rbt-look) draws a Font Awesome type icon in #toast-container>div::before at left
+   16px; with the skin's 14px padding it covered the first characters of the title. Inside the skin's toast look there is no type icon. */
+html.hsbc-skin-on #toast-container>div.toast::before{content:none!important;display:none!important}
+@media (max-width: 640px) {
+  /* Item 5: phone toasts overlay the top of the screen (were above the chat input bar) */
+  body.hsbc-ui-mounted #toast-container{top:calc(8px + env(safe-area-inset-top))!important;bottom:auto!important;transform:none!important}
+  /* Item 6: TT shows the text label of these Backgrounds buttons on phones (ST 1.19 hides it in mobile-styles.css): the button grows
+     with its label instead of being a 36px square; icon-only (ST) stays 36px */
+  #hsbc-uk-app:not(#hsbc-m):not(#hsbc-n):not(#hsbc-o) #hsbc-native-host>#Backgrounds #bg-header-fixed .menu_button:is(#auto_background,#bg_add_folder_button,#add_background_button_top,#bg_selection_mode_button,#bg_group_add_to_folder_button,#bg_folder_remove_selected_button){flex:0 0 auto!important;width:auto!important;min-width:36px!important;max-width:100%!important}
+  #hsbc-uk-app:not(#hsbc-m):not(#hsbc-n):not(#hsbc-o) #hsbc-native-host>#Backgrounds #bg-header-fixed .menu_button:is(#auto_background,#bg_add_folder_button,#add_background_button_top,#bg_selection_mode_button,#bg_group_add_to_folder_button,#bg_folder_remove_selected_button)>span{padding:0 10px 0 6px!important;white-space:nowrap!important}
+  /* Item 7 / 9: popup buttons in the phone column layout never take extra height (TT's panel popup gives them flex:1 1 130px) */
+  html.hsbc-skin-on dialog.popup .popup-controls .menu_button{flex:0 1 auto!important}
+  /* Item 7 / 9: TT's panel popup (Sync, TT settings) is full-screen by TT design (inset 0, margin 0); with the skin's phone width it
+     sat at the left edge. Centre it like every other popup, height from its content up to the skin's 88dvh. */
+  html.hsbc-skin-on dialog.popup.tt-tauritavern-panel-popup{inset:0!important;margin:auto!important;height:fit-content!important;min-height:0!important}
+  html.hsbc-skin-on dialog.popup.tt-tauritavern-panel-popup .popup-body{box-sizing:border-box!important;height:auto!important;padding:16px!important}
+  html.hsbc-skin-on dialog.popup.tt-tauritavern-panel-popup .popup-content{flex:0 1 auto!important;padding:32px 0 0!important}
+  /* Item 8: persona action grid: both cells of a row start their text at the same top (was centred: 1- and 2-line labels differed) */
+  #hsbc-uk-app:not(#hsbc-m):not(#hsbc-n):not(#hsbc-o) #hsbc-cards-page .hsbc-persona-action-grid>button{align-items:flex-start!important}
+  #hsbc-uk-app:not(#hsbc-m):not(#hsbc-n):not(#hsbc-o) #hsbc-cards-page .hsbc-persona-action-grid>button>.hsbc-action-arrow{align-self:center!important}
+}
+/* D1: style.css line 6 gives every textarea in the app font:inherit, which also resets line-height to "normal". TauriTavern's chat input
+   editor (scripts/chat-input-fullscreen-editor.js) needs a pixel line-height on #send_textarea and threw on every input. #send_textarea
+   is the hidden native field (the skin's bar has its own input), so this only restores ST's own value; nothing visible changes. */
+#hsbc-uk-app #send_textarea{line-height:calc(var(--mainFontSize) * 1.2)!important}
+
+/* 1.0.96 TauriTavern settings switches — 2026-12-05 */
+/* Cause: the popup checkbox look (line 2437: position:relative; 18x18; flex:0 0 18px; margin-right 8px; +2439/2440 checked tick) also
+   hit TauriTavern's switch input (.tt-settings-switch>input), which TT hides (position:absolute; 1x1; opacity 0; TT settings-app.css:141)
+   and draws as .tt-settings-switch-track. The visible 18px box + margin squeezed the 42px track to 16px inside the 42px label, the 14px knob
+   sat outside the track and the row overflowed the dialog (clipped at the right). The input is TT's hidden field again; the track uses the
+   skin colours: off = white track, grey border and knob; on = red track, white knob. Knob inside the track in both states. */
+html.hsbc-skin-on dialog.popup .tt-settings-switch>input[type="checkbox"]{position:absolute!important;inset:auto!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;flex:none!important;margin:0!important;padding:0!important;border:0!important;opacity:0!important}
+html.hsbc-skin-on dialog.popup .tt-settings-switch>input[type="checkbox"]::after{content:none!important;display:none!important}
+html.hsbc-skin-on dialog.popup .tt-settings-switch>.tt-settings-switch-track{box-sizing:border-box!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;height:24px!important;margin:0!important;border:1px solid #767676!important;border-radius:999px!important;background:#fff!important}
+html.hsbc-skin-on dialog.popup .tt-settings-switch>.tt-settings-switch-track::after{top:4px!important;left:4px!important;width:14px!important;height:14px!important;background:#767676!important;box-shadow:none!important}
+html.hsbc-skin-on dialog.popup .tt-settings-switch>input[type="checkbox"]:checked+.tt-settings-switch-track{border-color:#DB0011!important;background:#DB0011!important}
+html.hsbc-skin-on dialog.popup .tt-settings-switch>input[type="checkbox"]:checked+.tt-settings-switch-track::after{background:#fff!important;transform:translateX(18px)!important}
+html.hsbc-skin-on dialog.popup .tt-settings-switch>input[type="checkbox"]:focus-visible+.tt-settings-switch-track{outline:2px solid #DB0011!important;outline-offset:2px!important}
+html.hsbc-skin-on dialog.popup .tt-settings-switch>input[type="checkbox"]:disabled+.tt-settings-switch-track{opacity:.5!important}
+
+/* 1.0.99 phone fixes from the real-phone test (report 97) — 2026-12-05 */
+@media (max-width: 640px) {
+  /* Item 3: popup controls row (and its top border) was 32 px short on the right in every popup on phones (16 px left / 48 px right
+     of the dialog): the phone rule gives it margin 16px -16px -16px to reach the body edges, but the shared rule
+     "dialog.popup .popup-controls{width:100%}" fixed its width to the content box, so only the left negative margin took effect.
+     width:auto lets both negative margins apply (equal left / right). Not the X-button clearance (that is padding-top only). */
+  html.hsbc-skin-on dialog.popup .popup-controls{width:auto!important}
+}
+@media (max-width: 640px) {
+  /* Item 2: Backgrounds header on phones = icon-only buttons, as ST 1.19 does (mobile-styles.css hides these labels; TauriTavern's copy
+     hides only #auto_background / #add_background_button_top). Replaces the 1.0.94 "grow with the label" rule: the label span stays in
+     the DOM (accessible name + title kept) but is visually hidden; the button is a 36x36 square with the icon centred. */
+  #hsbc-uk-app:not(#hsbc-m):not(#hsbc-n):not(#hsbc-o):not(#hsbc-p) #hsbc-native-host>#Backgrounds #bg-header-fixed .menu_button:is(#auto_background,#bg_add_folder_button,#add_background_button_top){flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;padding:0!important;gap:0!important;justify-content:center!important}
+  #hsbc-uk-app:not(#hsbc-m):not(#hsbc-n):not(#hsbc-o):not(#hsbc-p):not(#hsbc-q) #hsbc-native-host>#Backgrounds :is(#auto_background,#bg_add_folder_button,#add_background_button_top,#bg_group_add_to_folder_button,#bg_folder_remove_selected_button)>span,
+  #hsbc-uk-app:not(#hsbc-m):not(#hsbc-n):not(#hsbc-o):not(#hsbc-p):not(#hsbc-q) #hsbc-native-host>#Backgrounds #bg_selection_mode_button>span:not(#bg_group_select_count){position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+}
+/* Item 4 (all widths): Manage extensions - ST / TauriTavern hide the "Update available" button with .displayNone until an update is
+   found (scripts/extensions.js: updateBtn.classList.add('displayNone'), removed when isUpToDate === false). Our 1.0.x action-button rule
+   (display:inline-grid!important) showed it on every third-party row: a false update button that also took 36 px from the name. */
+body.hsbc-ui-mounted dialog.popup:has(.extensions_info):not(#hsbc-x) .extension_actions>.menu_button.displayNone{display:none!important}
+@media (max-width: 640px) {
+  /* Item 4 (phone): names were cut by ST's nowrap text block next to the action icons and the version was pushed out of view.
+     Name: up to 2 lines; author / version: own line under the name. Rows with an update keep their 1.0.x badge layout. Icons unchanged. */
+  body.hsbc-ui-mounted dialog.popup:has(.extensions_info):not(#hsbc-x) .extension_block>.extension_text_block{min-width:0!important;white-space:normal!important}
+  body.hsbc-ui-mounted dialog.popup:has(.extensions_info):not(#hsbc-x) .extension_block>.extension_text_block :is(.extension_enabled,.extension_disabled,.extension_missing):not(:has(>.extension_name.update_available))>.extension_name{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;overflow-wrap:anywhere!important;white-space:normal!important;line-height:18px!important}
+  body.hsbc-ui-mounted dialog.popup:has(.extensions_info):not(#hsbc-x) .extension_block>.extension_text_block :is(.extension_enabled,.extension_disabled,.extension_missing):not(:has(>.extension_name.update_available))>:is(.extension_author:not(:empty),.extension_version){display:block!important;margin-left:0!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;line-height:16px!important}
+}
+
+/* 1.0.98 desktop chat sheet up to the header — 2026-12-05 */
+/* With a chat open (Bank A/C tile hidden) the 32 px grey band between the header and the white chat sheet was .hsbc-chat-top's
+   padding (top 16 px, style.css:1600; bottom 16 px, style.css:1535) around an empty block. Desktop only, tile-hidden state only:
+   the band is removed so the sheet starts at the header's bottom edge (the header's own 1px bottom border = the divider, unchanged);
+   the sheet's padding-top grows by the same 32 px (16 -> 48) so the first message sits where it sat; scroll-padding-top keeps
+   jump / scrollIntoView targets 32 px below the header as before. Home with the tile shown and the phone (no band) are unchanged. */
+@media (min-width: 641px) {
+  html.hsbc-skin-on #hsbc-uk-app:not(#hsbc-m):not(#hsbc-n):not(#hsbc-o) #hsbc-chat-viewport>.hsbc-chat-top:not(:has(>.hsbc-account-wrap:not([hidden]) .hsbc-account-card)){padding-top:0!important;padding-bottom:0!important}
+  html.hsbc-skin-on #hsbc-uk-app:not(#hsbc-m):not(#hsbc-n):not(#hsbc-o) #hsbc-chat-viewport:not(:has(>.hsbc-chat-top>.hsbc-account-wrap:not([hidden]) .hsbc-account-card))>#chat{padding-top:48px!important;scroll-padding-top:32px!important}
+}
+
+/* 1.0.100 Library version label: the localised word must not make the line taller (Chinese fallback fonts have a taller line box) - 2026-12-05 */
+#hsbc-library-overlay .hsbc-library-footer>small>span[data-hsbc-i18n="lib.version"]{line-height:1!important}
