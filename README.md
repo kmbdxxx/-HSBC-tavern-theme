@@ -160,10 +160,17 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 ## Changelog
 
+### 1.1.60
+
+- Phones, World Info entry editor: the content field no longer has a large blank area above the text; label, token count and the expand button share one row, and the text sits in one bordered box with its toolbar (TauriTavern) on top. The 柏宝箱 "More settings" row of an entry looks like the other folding rows (left aligned, grey arrow, hairlines).
+- Presets page: the hidden 酒馆盒子 "(续)" group headers no longer flash for a moment when a group is opened or closed or a prompt is switched.
+- 手机世界书条目编辑：「内容」上方不再有一大块空白；标签、词符数和放大按钮在同一行，文字放在带边框的框里，TauriTavern 的工具栏在框的顶部。柏宝箱的「更多设置」行与其他折叠行一致（左对齐、灰色箭头、细分隔线）。
+- 预设页：开关分组或条目时，被隐藏的酒馆盒子「（续）」分组标题不再闪现。
+
 ### 1.1.59
 
 - Prompt list: a copy button on each prompt puts a copy right below it (same on/off state and group), ready to edit.
-- Prompt editor: tidier layout (fields in a grid, one column on phones where needed), a tall prompt box you can drag taller, the JSON fields section below it with its own space,.
+- Prompt editor: tidier layout (fields in a grid, one column on phones where needed), a tall prompt box you can drag taller, the JSON fields section below it with its own space.
 - Phones: TauriTavern's agent button sits in the preset button row instead of a line of its own.
 - 提示词列表：每个条目新增「复制」按钮，复制的条目紧接在原条目下方（开关状态和分组相同），可直接编辑。
 - 提示词编辑窗口：重新排版（字段整齐排列，手机上需要时单列）；提示词框更大，右下角可拖动拉高；「字段（JSON）」在下方独立显示。
