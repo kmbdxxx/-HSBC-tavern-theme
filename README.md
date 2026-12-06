@@ -160,6 +160,11 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 ## Changelog
 
+### 1.1.61
+
+- Speed on slow phones: typing in the chat box no longer wakes every page-wide typing listener of other extensions on each key (they get the native box's combined update, as before); while a reply streams in, the theme no longer re-checks its translated texts on every token and measures the swipe arrow gap about once a second instead of continuously.
+- 手机流畅度：在聊天框打字时，不再每按一个键都触发其他扩展的全页面输入监听（它们照旧收到原生输入框的合并更新）；回复生成过程中，主题不再每来一个字就重新检查一遍界面翻译，滑动箭头的间距约每秒量一次，不再连续测量。
+
 ### 1.1.60
 
 - Phones, World Info entry editor: the content field no longer has a large blank area above the text; label, token count and the expand button share one row, and the text sits in one bordered box with its toolbar (TauriTavern) on top. The 柏宝箱 "More settings" row of an entry looks like the other folding rows (left aligned, grey arrow, hairlines).
