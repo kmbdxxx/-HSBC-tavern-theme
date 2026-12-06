@@ -160,6 +160,15 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 ## Changelog
 
+### 1.1.59
+
+- Prompt list: a copy button on each prompt puts a copy right below it (same on/off state and group), ready to edit.
+- Prompt editor: tidier layout (fields in a grid, one column on phones where needed), a tall prompt box you can drag taller, the JSON fields section below it with its own space,.
+- Phones: TauriTavern's agent button sits in the preset button row instead of a line of its own.
+- 提示词列表：每个条目新增「复制」按钮，复制的条目紧接在原条目下方（开关状态和分组相同），可直接编辑。
+- 提示词编辑窗口：重新排版（字段整齐排列，手机上需要时单列）；提示词框更大，右下角可拖动拉高；「字段（JSON）」在下方独立显示。
+- 手机：TauriTavern 的 Agent 按钮移到预设按钮那一排，不再单独占一行。
+
 ### 1.1.58
 
 - Presets page looks the same with 柏宝箱 "预设界面折叠" ON or OFF: with it OFF the theme adds its own "Preset settings" row that folds the settings (collapsed by default, remembers your choice); with it ON, 柏宝箱's row and settings use the same cards and rows, and its group list uses the same prompt-list look (grey icons, red-on switches).
