@@ -53,6 +53,7 @@ The theme does not modify SillyTavern's files. While it is on it hides your Sill
 | Browser / WebView | Chrome / WebView **86+** runs the theme; **105+** for the full look; **118+** for the Custom CSS (HSBC) box (it needs `@scope`) |
 | TauriTavern | tested on the desktop app 2.5.x (Windows); Android only partly tested on a real phone. The red send circle follows several signals (generation events, `data-generating`, the native stop button, your tap). If something looks wrong, please report it with **Copy diagnostics** |
 | QR assistant ([uhhhh15/QR](https://github.com/uhhhh15/QR)) | supported: its rocket button appears in the theme's input bar and opens the assistant menu |
+| 砚台 · 界面整理 ([ayan-atelier/yantai-interface](https://github.com/ayan-atelier/yantai-interface)) | tested with 0.2.13 (SillyTavern 1.19 and TauriTavern 2.5 desktop). Its entry **界面整理** is on page 1 of the theme's chat tools sheet (the three-bar menu items are mirrored there). Its panels take the theme look, its folds on the Presets, User settings and Extensions pages work inside the theme pages, and hiding top buttons with it does not affect the theme. Its own texts stay in Chinese (the theme translates only its own text) |
 | RedBird Tools | use it **with its shell off**. Its shell is a second full-screen interface that covers the theme. On phones its name-line info (floor, time, tokens) is shown |
 | claude-web | do not enable together with this theme (it is a second full-screen theme) |
 | Other extensions | content that other extensions put inside SillyTavern's native name line, message buttons or native send form is replaced by the skin by design; their own windows keep their own look |
@@ -71,7 +72,7 @@ If you still cannot use SillyTavern, try these, in this order:
 1. Add `?hsbc=off` to the address, for example `http://127.0.0.1:8000/?hsbc=off`, and open it. The theme stays off for this visit;
    it removes the parameter from the address at once, so a normal reload turns it on again. `?hsbc=reset` does the same and also
    clears only the automatic turn-off flags and counters; it never touches your pictures (welcome screen, cards) or preferences. `#hsbc=off` works too; `?hsbc=safe` is the same as `?hsbc=off`.
-   `?hsbc=nocss` (or `#hsbc=nocss`) keeps the theme on but loads it without your HSBC Custom CSS for this visit (nothing is stored).
+   `?hsbc=nocss` (or `#hsbc=nocss`) keeps the theme's scripts running but switches off ALL of its styling for this visit (its style sheet, its inline copy and your HSBC Custom CSS), so you see SillyTavern's own look; nothing is stored.
 2. Open SillyTavern in a private / incognito window. The theme then starts without the data it keeps in your normal browser.
 3. On the computer that runs the SillyTavern server, move the folder `-HSBC-tavern-theme` out of
    `SillyTavern\public\scripts\extensions\third-party\` (or, if it was installed only for your user, out of
@@ -90,7 +91,7 @@ If you still cannot use SillyTavern, try these, in this order:
 1. 在地址后面加上 `?hsbc=off`，例如 `http://127.0.0.1:8000/?hsbc=off`，然后打开。本次访问主题保持关闭；参数会立即从地址栏中移除，
    所以正常刷新后主题会重新开启。`?hsbc=reset` 效果相同，并且只清除自动关闭的标记和计数，
    绝不会动你的图片（欢迎页、卡片）或偏好设置。也可以用 `#hsbc=off`；`?hsbc=safe` 与 `?hsbc=off` 相同。
-   `?hsbc=nocss`（或 `#hsbc=nocss`）：主题保持开启，但本次访问不加载你的 HSBC 自定义 CSS（不保存任何内容）。
+   `?hsbc=nocss`（或 `#hsbc=nocss`）：主题的脚本照常运行，但本次访问关闭它的全部样式（样式表、内联副本和你的 HSBC 自定义 CSS），页面显示 SillyTavern 自己的外观；不保存任何内容。
 2. 用无痕 / 隐私窗口打开 SillyTavern。这样主题启动时不会读取你平时浏览器里保存的数据。
 3. 在运行 SillyTavern 服务器的那台电脑上，把 `-HSBC-tavern-theme` 文件夹从
    `SillyTavern\public\scripts\extensions\third-party\` 移出去（如果只为你的用户安装，则在 `SillyTavern\data\<用户名>\extensions\`），
@@ -143,11 +144,17 @@ switch on *Diagnostics mode*: a small round button then appears that also works 
 and send the copied text. It lists overlapping or cut-off parts, too-small or crowded buttons and low contrast, with the theme rules
 involved and whether the theme causes them. It contains no chats, presets, names or addresses.
 
+- TauriTavern: if the prompt list does not refresh after switching presets, turn OFF 柏宝箱 → 预设分组. (A TauriTavern / 柏宝箱 issue, not the theme: 柏宝箱 moves the list and TauriTavern's own refresh then fails.)
+- The theme always gives way to add-ons: when another add-on folds the Presets panel (柏宝箱 预设界面折叠, 砚台 · 界面整理), the theme's own "Preset settings" row disappears and hides nothing; anything an add-on hides stays hidden.
+
 ### 预设或扩展面板显示错乱时
 
 打开 **扩展 → HSBC UK Theme Settings → 诊断信息**，点 **检查此画面的排版**（如果问题出现在 SillyTavern 的弹窗里，先开启“诊断模式”：
 会出现一个小圆按钮，弹窗打开时也能用）。然后点 **复制诊断信息**，把复制的文字发过来。里面列出重叠或被截断的部分、过小或挤在一起的按钮、
 对比度过低的文字，以及相关的主题规则和是否由主题造成。不包含聊天、预设、名字或地址。
+
+- TauriTavern：切换预设后提示词列表没有刷新时，请关闭 柏宝箱 → 预设分组。（这是 TauriTavern 和柏宝箱之间的问题，不是主题造成的：柏宝箱移动了列表，TauriTavern 自己的刷新随之失败。）
+- 主题始终让位于扩展：其他扩展折叠预设面板时（柏宝箱 预设界面折叠、砚台 · 界面整理），主题自己的「预设设置」行会消失，也不再隐藏任何内容；扩展隐藏的内容保持隐藏。
 
 ## Known limitations
 
@@ -159,6 +166,37 @@ involved and whether the theme causes them. It contains no chats, presets, names
 - Developer debug panel: off by default; it only appears when the `localStorage` key `hsbc-tavern.debug` is `1`.
 
 ## Changelog
+
+### 1.1.66
+
+- Preset entry editor: the small grey headings "Placement" and "Prompt" are gone, because the field right below already says the same. "Basics" stays.
+- 预设条目编辑器：去掉了灰色小标题「位置」和「提示词」，因为紧下面的字段标签已经是同样的字。「基本」保留。
+
+### 1.1.65
+
+- The preset entry editor ("Edit" a prompt, or a new prompt) now looks like the rest of the app. On phones it opens as a full-height sheet under the top bar, with the title and close button at the top and Reset and Save always visible at the bottom, also while typing. Fields are grouped under small headings (Basics, Placement, Prompt), and boxes are 48 px tall with clear labels. The trigger list shows four rows, with picked rows tinted and marked in red. The prompt editor is one rounded box. "Fields (JSON)" opens from a plain row. On computers it is a centred dialog. Every control works as before.
+- 柏宝箱's optional prompt editor (when switched on) is now readable in this editor: a white box with dark text.
+- 预设条目编辑器（编辑提示词或新建提示词）现在和应用其他页面风格一致。手机上以全高页面显示在顶栏下方：标题和关闭按钮在上方，重置和保存始终显示在底部，打字时也不会被遮住。字段分为几组并配有小标题（基本、位置、提示词），输入框高 48 px，标签清晰。触发器列表显示四行，选中的行带浅红底色和红色标记。提示词编辑器为一个圆角框。「字段 (JSON)」从一个简洁的行展开。电脑上为居中的对话框。所有控件的功能不变。
+- 柏宝箱的提示词编辑器（开启时）在这个编辑器里现在清晰可读：白底深色文字。
+
+### 1.1.64
+
+- Phones and narrow windows (up to 1000 px): every message now uses the full chat width. Before, short or narrow messages (a short line of yours, a small status block, a reply that had only just started streaming) were shrunk to their content, with a short header and divider. Wider windows are unchanged.
+- Faster: the theme's style sheet was active twice (once as a file, once inline); the file copy is now switched off once the inline copy is in place, which cuts style work by about 30% (tapping prompt switches, opening groups, switching presets).
+- `?hsbc=nocss` now really switches off all of the theme's styling for that visit while its scripts keep running.
+- 手机和窄窗口（1000 px 及以下）：每条消息都占满聊天区宽度。之前较短或较窄的消息（你的短句、小状态块、刚开始流式输出的回复）会缩到内容宽度，标题行和分隔线也变短。宽窗口不变。
+- 更流畅：主题样式表之前同时生效了两份（文件一份、内联一份）；现在内联那份就位后会停用文件那份，样式计算约少 30%（切换提示词开关、展开分组、切换预设）。
+- `?hsbc=nocss` 现在会真正关闭本次访问中主题的全部样式，脚本照常运行。
+
+### 1.1.63
+
+- The theme now always gives way to add-ons: its own "Preset settings" fold disappears (and hides nothing) whenever another add-on folds the Presets panel (柏宝箱 预设界面折叠, 砚台 · 界面整理), also when you switch that add-on's fold on or off while the page is open; anything SillyTavern, TauriTavern or an add-on hides inside theme pages stays hidden (for example empty character descriptions and the per-section import/export buttons of Advanced Formatting were shown before). With RedBird Tools "look" on, its small headings on the Presets page get their space back (they sat on the first row before) and use the theme grey. Troubleshooting note for TauriTavern + 柏宝箱 预设分组.
+- 主题始终让位于扩展：其他扩展折叠预设面板时（柏宝箱 预设界面折叠、砚台 · 界面整理），主题自己的「预设设置」折叠行会消失，也不再隐藏任何内容；页面打开时切换扩展的折叠开关也会立即生效。SillyTavern、TauriTavern 或扩展隐藏的内容在主题页面里保持隐藏（之前会显示空的角色描述、高级格式里各部分的导入/导出按钮）。开启 RedBird Tools 的外观（look）时，它在预设页的小标题重新有了自己的位置（之前压在第一行上），并改用主题的灰色。新增 TauriTavern + 柏宝箱 预设分组的故障排除说明。
+
+### 1.1.62
+
+- Compatibility with 砚台 · 界面整理 (0.2.13): its panels (界面整理, version dialog) use the theme look on phones and desktop; its fold rows on the Presets and User settings pages look like theme rows; folds it closes stay closed inside the theme pages (before, some rows stayed visible); its settings buttons on the Extensions page no longer run past the edge on phones; its notices show above its panel instead of behind it; its "More tools" row in the chat tools sheet keeps the sheet open and keeps its place in favourites.
+- 兼容砚台 · 界面整理（0.2.13）：它的面板（界面整理、版本窗口）在手机和电脑上都使用主题外观；预设页和用户设置页的折叠行与主题一致；它收起的内容在主题页面里不再露出来；扩展页里它的设置按钮在手机上不再超出边缘；它的提示显示在面板上方，不再被面板挡住；聊天工具表里它的「更多工具」点了以后表单不会关闭，收藏和排序也不会丢。
 
 ### 1.1.61
 
