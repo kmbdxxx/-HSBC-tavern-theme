@@ -167,6 +167,28 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 ## Changelog
 
+### 1.1.68
+
+- Card pictures no longer fill the browser storage. They used to be kept inside the theme's preferences in localStorage (about 5 MB per site, shared with every add-on); a few cards could fill it, and then other add-ons and the theme could no longer save. Pictures now live in the browser's picture database (IndexedDB) and the preferences keep only a small link (a few KB).
+- The move happens by itself on the first load and is safe: the complete old preferences are first copied to the picture database as a backup, every picture is checked after it is copied, and only then is the smaller version saved. If anything goes wrong nothing is changed and the theme tries again on the next load (up to 3 times). Pictures are moved as they are, so cards look exactly the same.
+- New card pictures are made smaller when you add them (longest side 1080 px, WebP), never larger than the file you picked.
+- Extensions → HSBC UK Theme Settings → **Skin storage** shows how much the theme uses, the largest items, **Optimize images** (makes stored pictures smaller and removes pictures no card uses) and **Remove old backup**. The backup is never removed by itself; after 30 days the row says it can go.
+- If the browser storage is full when you change something, the change is undone and one message appears with a button to Skin storage.
+- If a browser does not allow the picture database (some private modes), pictures are made smaller and stay where they were; Skin storage says so.
+- After the move, older theme versions (1.1.67 and before) show the default card art instead of your pictures. `?hsbc=reset` does not touch pictures, the backup or preferences.
+- 卡片图片不再占满浏览器存储。以前它们存在皮肤偏好设置里（localStorage，每个网站约 5 MB，所有扩展共用），几张卡片就可能占满，之后其他扩展和皮肤都无法保存。现在图片存放在浏览器的图片数据库（IndexedDB）里，偏好设置里只保留一个小链接（几 KB）。
+- 迁移会在第一次加载时自动进行，而且是安全的：先把完整的旧偏好设置复制到图片数据库作为备份，每张图片复制后都会核对，全部无误后才保存缩小后的设置。任何一步出错都不会做任何更改，下次加载时再试（最多 3 次）。图片原样搬移，卡片外观完全不变。
+- 新加入的卡片图片会自动缩小（最长边 1080 px，WebP），不会比你选的原文件更大。
+- 扩展 → HSBC UK Theme Settings →「皮肤存储空间」：显示皮肤占用多少、占用最多的项目，以及「优化图片」（缩小已存的图片，并删除没有卡片在用的图片）和「删除旧备份」。备份不会被自动删除；超过 30 天后这一行会提示可以删除。
+- 修改设置时如果浏览器存储已满，这次修改会被撤销，并只弹出一条提示，带一个打开「皮肤存储空间」的按钮。
+- 如果浏览器不允许使用图片数据库（部分无痕模式），图片会缩小后留在原处，「皮肤存储空间」里会说明。
+- 迁移之后，旧版皮肤（1.1.67 及更早）会显示默认卡面，而不是你的图片。`?hsbc=reset` 不会动图片、备份和偏好设置。
+
+### 1.1.67
+
+- Faster: tapping a prompt's on/off switch, opening a prompt group and switching presets cause much less style work. Rules that looked at the whole page ("does this panel contain X") now use a marker class that the theme keeps up to date, or look only at the element itself. The same is done for the quick-reply editor and RedBird Tools' world-info rules while the theme is on (given back when it is switched off). Nothing looks different.
+- 更快：点提示词开关、展开提示词分组、切换预设时，样式计算少了很多。原先“这个面板里有没有某个东西”这类要查整页的规则，现在改为皮肤自己维护的标记 class，或只看元素本身。皮肤开启时对快速回复编辑器和 RedBird Tools 的世界书规则也做了同样处理（关闭皮肤时还原）。外观没有任何变化。
+
 ### 1.1.66
 
 - Preset entry editor: the small grey headings "Placement" and "Prompt" are gone, because the field right below already says the same. "Basics" stays.
