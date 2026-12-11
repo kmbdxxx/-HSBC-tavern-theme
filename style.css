@@ -1,4 +1,4 @@
-/* hsbc-version: 1.1.68 */
+/* hsbc-version: 1.1.69 */
 :root{--hsbc-red:#DB0011;--hsbc-ink:#222;--hsbc-slate:#333E48;--hsbc-bg:#F3F4F6;--hsbc-light:#EAECEF;--hsbc-line:#E2E5E8;--hsbc-white:#fff}
 #hsbc-uk-app,#hsbc-uk-app *{box-sizing:border-box!important;text-shadow:none!important}
 #hsbc-uk-app,#hsbc-uk-app *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not([class*="fa-"]):not(i):not(:where(html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe),html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe) *)){font-family:Arial,"Noto Sans",sans-serif!important}
@@ -4366,3 +4366,12 @@ html.hsbc-skin-on body.hsbc-ui-mounted #completion_prompt_manager_popup:not(#hsb
 #hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-ps-actions>button{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0 16px!important;border:1px solid #DB0011!important;border-radius:0!important;background:#fff!important;color:#DB0011!important;font-size:14px!important;box-shadow:none!important;cursor:pointer!important;max-width:100%!important}
 #hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-ps-actions>button:disabled{opacity:.5!important;cursor:default!important}
 #hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings :is(.hsbc-ps-status,.hsbc-ps-result):empty{display:none!important}
+
+/* 1.0.117 — 2026-12-11 砚台 · SillyTavern 伴侣 (st-mate) docks on wide screens: above 1000 px st-mate places a dock over #sheld, which the
+   skin parks off-screen (left -9999px), so the dock opened at x = -4360. While the skin is on it spans the window, as it does without the
+   skin, below the skin header (52 px, st-mate would use the hidden ST top bar's 35 px); the 1.0.51 auto-lift raises it above the shell. Colours: index.js "1.0.117 yantai" (#hsbc-ay-vars). */
+@media (min-width:1001px){html.hsbc-skin-on body.hsbc-ui-mounted>aside[id^="stm-"][id$="-dock"]{--stm-dock-left:0px!important;--stm-dock-width:100vw!important;--stm-drawer-top:52px!important}}
+/* 1.0.117 — 2026-12-11 delete choice popup (Delete Swipe / Delete Message): the one help line under the question */
+html.hsbc-skin-on dialog.popup.hsbc-delchoice .popup-content .hsbc-delchoice-help{margin:10px 0 0!important;font-size:13px!important;line-height:1.45!important;color:#575757!important;text-align:center!important}
+/* 1.0.117 — 2026-12-11 st-mate docks on phones too: below the 52 px skin header. st-mate uses the hidden ST top bar's 35 px, so the dock covered the lower half of the header (friend's screenshots). */
+@media (max-width:1000px){html.hsbc-skin-on body.hsbc-ui-mounted>aside[id^="stm-"][id$="-dock"]{--stm-drawer-top:52px!important}}

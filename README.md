@@ -54,6 +54,7 @@ The theme does not modify SillyTavern's files. While it is on it hides your Sill
 | TauriTavern | tested on the desktop app 2.5.x (Windows); Android only partly tested on a real phone. The red send circle follows several signals (generation events, `data-generating`, the native stop button, your tap). If something looks wrong, please report it with **Copy diagnostics** |
 | QR assistant ([uhhhh15/QR](https://github.com/uhhhh15/QR)) | supported: its rocket button appears in the theme's input bar and opens the assistant menu |
 | 砚台 · 界面整理 ([ayan-atelier/yantai-interface](https://github.com/ayan-atelier/yantai-interface)) | tested with 0.2.13 (SillyTavern 1.19 and TauriTavern 2.5 desktop). Its entry **界面整理** is on page 1 of the theme's chat tools sheet (the three-bar menu items are mirrored there). Its panels take the theme look, its folds on the Presets, User settings and Extensions pages work inside the theme pages, and hiding top buttons with it does not affect the theme. Its own texts stay in Chinese (the theme translates only its own text) |
+| 砚台 · SillyTavern 伴侣 ([ayan-atelier/st-mate](https://github.com/ayan-atelier/st-mate)) and its family | tested with st-mate 0.9.101, 砚台 · 角色书架 1.5.13, 砚台 · 人设馆 1.2.10, 砚台 · 界面整理 0.2.13 (SillyTavern 1.19, phone widths 360-430 and desktop). st-mate's own panels (presets, API, character list + world books, its dialogs, its cards on the Extensions page, the 人设馆 workspace) keep st-mate's and your UI theme's look - colours, fonts and sizes as without this theme; on desktop they open below the theme's header across the window |
 | RedBird Tools | use it **with its shell off**. Its shell is a second full-screen interface that covers the theme. On phones its name-line info (floor, time, tokens) is shown |
 | claude-web | do not enable together with this theme (it is a second full-screen theme) |
 | Other extensions | content that other extensions put inside SillyTavern's native name line, message buttons or native send form is replaced by the skin by design; their own windows keep their own look |
@@ -166,6 +167,25 @@ involved and whether the theme causes them. It contains no chats, presets, names
 - Developer debug panel: off by default; it only appears when the `localStorage` key `hsbc-tavern.debug` is `1`.
 
 ## Changelog
+
+### 1.1.69
+
+- 砚台 · SillyTavern 伴侣 (st-mate): its panels no longer take the theme's grey and black. The theme pins SillyTavern's colour variables for its own look, and st-mate and the UI themes it ships (浅昼, 静夜, 观月札记) build their colours from them; inside st-mate's own panels (presets, API, character list + world books, dialogs, its cards on the Extensions page) and the 砚台 · 人设馆 workspace your UI theme's colours now apply again, and the theme's own rules (fonts, buttons, sizes) stay out of them. The serif text some users saw comes from the 观月札记 UI theme itself, with or without this theme.
+- On desktop (wider than 1000 px) st-mate's panels opened outside the window (the theme moves SillyTavern's chat column out of view, and st-mate lines its panels up with it). They now open below the theme's header across the window.
+- Extensions → HSBC UK Theme Settings → Skin storage: a new line tells whether the home page balance card is shown, hidden because a chat is open, or was closed with × (it never shows the amount). Closing the card with × used to be permanent; **Show the account card again** brings it back.
+- The balance card's × now hides it only until SillyTavern / TauriTavern is opened again (it used to hide it for good). A card closed with an older version comes back by itself.
+- The balance card is also shown when the browser storage is full.
+- Deleting a message that has several replies: SillyTavern's two buttons (Delete Swipe / Delete Message) now say what they do. The red button is **Delete this reply only** (the other replies stay); the white one is **Delete the whole message (all replies)**, and one line under the question says the same. Only the labels change; what each button does is SillyTavern's.
+- On phones st-mate's panels covered the lower half of the theme's header, and its API and presets panels could not be closed (they have no × of their own; without the theme they close from SillyTavern's top bar icon, which the theme replaces). They now open below the header, and while one is open, a tap on the header closes it.
+- When the browser storage is full, the message's **Skin storage** button now also scrolls to the row when the Extensions page is slow to settle (many add-ons re-sorting it).
+- 砚台 · SillyTavern 伴侣（st-mate）：它的面板不再被主题染成灰黑色。主题为了自己的外观固定了酒馆的颜色变量，而 st-mate 和它自带的界面主题（浅昼、静夜、观月札记）都是从这些变量算出自己的颜色；现在在 st-mate 自己的面板（预设、API、角色名录 + 世界书、弹窗、扩展页里它的卡片）和砚台 · 人设馆的工作区里，重新使用你的界面主题颜色，主题自己的规则（字体、按钮、尺寸）也不再进入这些面板。有些人看到的宋体字来自「观月札记」界面主题本身，与是否使用本主题无关。
+- 电脑上（宽度超过 1000 px）st-mate 的面板会开到窗口外面（主题把酒馆的聊天栏移出了可视区域，而 st-mate 按它来对齐面板）。现在它们在主题顶栏下方、横跨整个窗口打开。
+- 扩展 → HSBC UK Theme Settings →「皮肤存储空间」新增一行：显示首页余额卡片是正在显示、因为打开了聊天而隐藏，还是被 × 关掉了（不会显示金额）。以前用 × 关掉卡片后就再也找不回来；现在可以点「重新显示账户卡片」恢复。
+- 手机上 st-mate 的面板会盖住主题顶栏的下半截，而且 API 和预设面板关不掉（它们本来就没有 ×，不开主题时是点酒馆顶栏上的图标来关，而主题换掉了那条顶栏）。现在面板从顶栏下方开始，面板开着时点一下顶栏就能关掉。
+- 余额卡片的 × 现在只隐藏到下次打开酒馆 / TT 为止（以前是永久隐藏）。用旧版本关掉的卡片会自动回来。
+- 浏览器存储已满时，余额卡片也会照常显示。
+- 删除有多条回复的消息时，酒馆的两个按钮（删除备选回复 / 删除消息）现在写清楚了作用：红色是「只删除这条回复」（其他回复保留），白色是「删除整条消息（全部回复）」，问题下方还有一行说明。只改了文字，按钮的作用还是酒馆原来的。
+- 浏览器存储已满时，提示里的「皮肤存储空间」按钮在扩展页加载较慢（很多扩展在重新排序）时也能滚动到那一行。
 
 ### 1.1.68
 
