@@ -168,6 +168,10 @@ involved and whether the theme causes them. It contains no chats, presets, names
 
 ## Changelog
 
+### 1.1.70
+
+- Night mode (beta): Settings -> Night mode.
+
 ### 1.1.69
 
 - 砚台 · SillyTavern 伴侣 (st-mate): its panels no longer take the theme's grey and black. The theme pins SillyTavern's colour variables for its own look, and st-mate and the UI themes it ships (浅昼, 静夜, 观月札记) build their colours from them; inside st-mate's own panels (presets, API, character list + world books, dialogs, its cards on the Extensions page) and the 砚台 · 人设馆 workspace your UI theme's colours now apply again, and the theme's own rules (fonts, buttons, sizes) stay out of them. The serif text some users saw comes from the 观月札记 UI theme itself, with or without this theme.

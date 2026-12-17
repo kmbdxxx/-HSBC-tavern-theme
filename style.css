@@ -1,4 +1,4 @@
-/* hsbc-version: 1.1.69 */
+/* hsbc-version: 1.1.70 */
 :root{--hsbc-red:#DB0011;--hsbc-ink:#222;--hsbc-slate:#333E48;--hsbc-bg:#F3F4F6;--hsbc-light:#EAECEF;--hsbc-line:#E2E5E8;--hsbc-white:#fff}
 #hsbc-uk-app,#hsbc-uk-app *{box-sizing:border-box!important;text-shadow:none!important}
 #hsbc-uk-app,#hsbc-uk-app *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not([class*="fa-"]):not(i):not(:where(html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe),html.hsbc-user-font-chat #chat .mes_text :is(code,pre,kbd,samp,[style*="font-family"],.TH-render,[class*="custom-"],iframe) *)){font-family:Arial,"Noto Sans",sans-serif!important}
@@ -4375,3 +4375,18 @@ html.hsbc-skin-on body.hsbc-ui-mounted #completion_prompt_manager_popup:not(#hsb
 html.hsbc-skin-on dialog.popup.hsbc-delchoice .popup-content .hsbc-delchoice-help{margin:10px 0 0!important;font-size:13px!important;line-height:1.45!important;color:#575757!important;text-align:center!important}
 /* 1.0.117 — 2026-12-11 st-mate docks on phones too: below the 52 px skin header. st-mate uses the hidden ST top bar's 35 px, so the dock covered the lower half of the header (friend's screenshots). */
 @media (max-width:1000px){html.hsbc-skin-on body.hsbc-ui-mounted>aside[id^="stm-"][id$="-dock"]{--stm-drawer-top:52px!important}}
+/* 1.0.118 row — 2026-12-17 Settings > Chat appearance > Night mode: same look as the date-order row (day colours; night is generated) */
+#hsbc-uk-app #hsbc-native-host>#rm_extensions_block .hsbc-theme-settings .hsbc-theme-night>select{box-sizing:border-box!important;display:block!important;width:100%!important;height:40px!important;min-height:40px!important;margin:0!important;padding:0 28px 0 12px!important;border:1px solid #D7D8D6!important;border-radius:0!important;background-color:#fff!important;box-shadow:none!important;color:#1a1a1a!important}
+/* 1.0.118 night — 2026-12-17 night mode, hand-written part (inert by day). The rest is generated at run time by index.js "1.0.118 night" from the rules above; keep this block LAST and keep every rule under html.hsbc-skin-on.hsbc-night. */
+html.hsbc-skin-on.hsbc-night{--hsbc-ink:#F2F2F2;--hsbc-bg:#121212;--hsbc-light:#262626;--hsbc-line:#333;background-color:#121212!important}
+html.hsbc-skin-on.hsbc-night #hsbc-uk-app:not(#hsbc-m){background:#121212!important}
+html.hsbc-skin-on.hsbc-night #hsbc-uk-app iframe{color-scheme:light!important}
+html.hsbc-skin-on.hsbc-night #hsbc-uk-app .hsbc-brand-mark{background:linear-gradient(#fff,#fff) center/50% 100% no-repeat!important}
+/* boot splash (before hsbc-skin-on exists, so html.hsbc-night alone; the red logo half is unchanged) */
+html.hsbc-night #hsbc-new-splash,html.hsbc-night #hsbc-new-splash>.hsbc-new-panel{background:#121212!important;color:#F2F2F2!important}
+html.hsbc-night #hsbc-new-splash>.hsbc-new-panel>div:nth-child(2){color:#B3B3B3!important}
+html.hsbc-night #hsbc-new-splash .hsbc-new-secondary{border-color:#555!important;background:#1E1E1E!important;color:#F2F2F2!important}
+html.hsbc-night:not(.hsbc-skin-on) body:not(.hsbc-ui-mounted)>dialog.popup:not(#hsbc-m),html.hsbc-night:not(.hsbc-skin-on) body:not(.hsbc-ui-mounted)>dialog.popup:not(#hsbc-m)>.popup-body{background:#121212!important;color:#F2F2F2!important}
+html.hsbc-night:not(.hsbc-skin-on) body:not(.hsbc-ui-mounted)>dialog.popup:not(#hsbc-m) .popup-content::before{color:#F2F2F2!important}
+html.hsbc-night:not(.hsbc-skin-on) body:not(.hsbc-ui-mounted)>dialog.popup:not(#hsbc-m) #loader::before{color:#B3B3B3!important}
+html.hsbc-night:not(.hsbc-skin-on) body:not(.hsbc-ui-mounted)>dialog.popup:not(#hsbc-m) #loader::after{border-color:#555!important;background:#1E1E1E!important;color:#F2F2F2!important}
